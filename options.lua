@@ -352,17 +352,20 @@ To ACTIVATE an option, simply remove the two dashes (--) at the start of the lin
 Example:
 Change '-- EnemyHealthMultiplier = 1.6,' to 'EnemyHealthMultiplier = 1.6,'
 
-- InfusionChance: Represents the probability (0.0 to 1.0) that a standard creature will spawn as an "Infused" variant.
+CONFIGURATION GUIDE:
+The value on the left is the current mod setting.
+The comment on the right (after the --) represents the ORIGINAL DEFAULT game value.
+Example: EnemyHealthMultiplier = 1.6, -- 1.6 means the default is 1.6
 ]]
 NG = {
-  EnemyHealthMultiplier = 0, -- 1.6
-  EnemyDamageMultiplier = 0, -- 1.2
+  -- EnemyHealthMultiplier = 1.6,                -- 1.6
+  -- EnemyDamageMultiplier = 1.2,                -- 1.2
   -- EnemyDamageIncrement = 0.05,                -- 0.05
   -- DefensePointSpawnCountMultiplier = 0.1,     -- 0.1
   -- MaxDefensePointSpawnCountMultiplier = 1.0,  -- 1.0
   -- BurgleQuestScienceRewardMultiplier = 2.0,   -- 2.0
   -- ScienceCollectableRewardMultiplier = 2.0,   -- 2.0
-  InfusionChance = 1, -- 0.1
+  -- InfusionChance = 0.1,                       -- 0.1 | Represents the probability (0.0 to 1.0) that a standard creature will spawn as an "Infused" variant.
   -- InfusionScienceReward = 3000.0,             -- 3000.0
   -- InfusionScienceMultiplier = 1.1,            -- 1.1
   -- InfusedBossScienceReward = 12000.0,         -- 12000.0
@@ -474,8 +477,8 @@ MaxActiveMutations = 15 -- default: 2
 -- ShowGameSettingsValuesInlogs = true
 --HungerMultiplier = 1
 --ThirstMultiplier = 1
-PlayerDamageMultiplier = 1000
-EnemyDamageMultiplier = 0
+--PlayerDamageMultiplier = 1
+--EnemyDamageMultiplier = 0.9
 --BuildingHealthMultiplier = 1
 --HeatMultiplier = 1
 --ItemSpoilageMultiplier = 1

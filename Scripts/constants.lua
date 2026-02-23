@@ -1,4 +1,3 @@
----@enum ECustomPropertyValueFormat
 ECustomPropertyValueFormat = {
   PlainNumber = 0,
   Percent = 1,
@@ -7,7 +6,6 @@ ECustomPropertyValueFormat = {
   ECustomPropertyValueFormat_MAX = 4
 }
 
---- @enum EInteractionChannel
 EInteractionChannel = {
   Primary = 0,
   Primary_Hold = 1,
@@ -23,7 +21,6 @@ EInteractionChannel = {
   EInteractionChannel_MAX = 11
 }
 
----@enum EInteractionState
 EInteractionState = {
   Hidden = 0,
   Disabled = 1,
@@ -32,7 +29,6 @@ EInteractionState = {
   EInteractionState_MAX = 4
 }
 
----@enum EInteractionType
 EInteractionType = {
   None = 0,
   Pickup = 1,
