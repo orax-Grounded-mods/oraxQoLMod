@@ -9,7 +9,7 @@ function isFileExists(filename)
 end
 
 function getCurrentDirectory()
-  return debug.getinfo(2, "S").source:match("@?(.+)\\")
+  return debug.getinfo(2, "S").source:gsub("\\", "/"):match("@?(.+)/")
 end
 
 function __FILE__()
@@ -34,7 +34,7 @@ end
 
 function dbg(msg)
   local info = debug.getinfo(2, "lnS")
-  local file = info.short_src:gsub(".+\\Mods\\", "")
+  local file = info.short_src:gsub("\\", "/"):gsub(".+/Mods/", "")
   local line = string.format("%s %s() %d", file, info.name, info.currentline)
 
   if msg ~= nil then
