@@ -81,7 +81,8 @@ cache.names = {
   ["icon_Sleep"] = {"/Game/UI/Images/FlagIcons/T_UI_Flag_Sleep.T_UI_Flag_Sleep", true},
   ["icon_Zipline"] = {"/Game/Blueprints/Items/Icons/Buildings/ICO_BLDG_Zipline_Anchor.ICO_BLDG_Zipline_Anchor", true},
   ["icon_CancelBuild"] = {"/Game/UI/Images/ActionIcons/T_UI_CancelBuild.T_UI_CancelBuild", true},
-  ["icon_Science_RS"] = {"/Game/UI/Images/T_UI_Science_MainChunk.T_UI_Science_MainChunk", true}
+  ["icon_Science_RS"] = {"/Game/UI/Images/T_UI_Science_MainChunk.T_UI_Science_MainChunk", true},
+  ["icon_ChatStop"] = {"/Game/UI/Images/Chat/T_UI_Chat_Stop.T_UI_Chat_Stop", true}
 }
 
 cache.mt = {}
@@ -107,27 +108,27 @@ setmetatable(cache, cache.mt)
 function ShowMessage(message, icon)
   local engine = cache.engine
   local uiStatics = cache.uiStatics
+  local ui = uiStatics:GetGameUI(engine.GameViewport)
 
   if icon == nil then
-    icon = "icon_Build" -- default icon
+    -- display message without icon
+    ui:PostGenericMessage(message, nil)
+    return
   end
 
   -- load texture if needed
   if cache[icon] == nil or not cache[icon]:IsValid() then
     ExecuteInGameThread(function()
       local assetPath = cache.names[icon][1]
-      print("Load asset: " .. assetPath .. "\n")
       LoadAsset(assetPath)
+
+      -- store the icon texture
       cache[icon] = StaticFindObject(assetPath)
     end)
   end
 
-  local iconTexture = cache[icon]
-
-  if uiStatics and iconTexture then
-    local ui = uiStatics:GetGameUI(engine.GameViewport)
-    ui:PostGenericMessage(message, iconTexture)
-  end
+  -- display message with icon
+  ui:PostGenericMessage(message, cache[icon])
 end
 
 function PostPlayerChatMessage(message)
@@ -138,6 +139,35 @@ function PostPlayerChatMessage(message)
     local ui = uiStatics:GetGameUI(engine.GameViewport)
     local state = survivalGameplayStatics:GetLocalSurvivalPlayerState(engine.GameViewport)
     ui:PostPlayerChatMessage(message, state)
+  end
+end
+
+function CheckForUE4SS()
+  local ue4ssdll = isFileExists("UE4SS.dll")
+  local dwmapidll = isFileExists("dwmapi.dll")
+  local xinput13dll = isFileExists("xinput1_3.dll")
+  local xinput14dll = isFileExists("xinput1_4.dll")
+
+  -- Two UE4SS versions installed
+  if ((ue4ssdll or dwmapidll) and (xinput13dll or xinput14dll)) then
+    local msg = "Two UE4SS versions installed\n" .. "UE4SS 3.0 uses two new dlls: UE4SS.dll and dwmapi.dll\n" ..
+                  "and no longer uses the older xinput1_3.dll (or xinput1_4.dll).\n" ..
+                  "You have to delete xinput1_3.dll and xinput1_4.dll."
+    print(msg)
+    ExecuteWithDelay(10000, function()
+      ShowMessage(msg)
+    end)
+  end
+
+  -- UE4SS v2 installed
+  if (xinput13dll or xinput14dll) then
+    local msg = "UE4SS v2 installed\n" .. "It look like UE4SS v2 is installed.\n" ..
+                  "This mod requires UE4SS v3 for some features.\n" ..
+                  "Remember that you have to uninstall UE4SS v2 before installing UE4SS v3."
+    print(msg)
+    ExecuteWithDelay(15000, function()
+      ShowMessage(msg)
+    end)
   end
 end
 
@@ -609,6 +639,8 @@ end
 local function OnFirstInit()
   local survivalGameplayStatics = cache.survivalGameplayStatics
   local partyComponent = survivalGameplayStatics:GetPartyComponent(cache.engine.GameViewport)
+
+  CheckForUE4SS()
 
   -- Bounce Web (trampoline)
   if BounceWebMod.Enable == true then
