@@ -1488,7 +1488,8 @@ end
 -- The 'ModRef' variable is a global variable that's automatically created
 -- and is the instance of the current mod.
 -- Is 'true' when the user restarts the mod.
-if ModRef:GetSharedVariable(ModName .. "_IsScriptLoaded") == true then
+local survivalPlayerCharacter = FindFirstOf("SurvivalPlayerCharacter")
+if ModRef:GetSharedVariable(ModName .. "_IsScriptLoaded") == true or survivalPlayerCharacter:IsValid() == true then
   --
   -- Run some init functions manually when the user restarts the mod.
   -- Some functions triggered by 'NotifyOnNewObject' or 'RegisterHook'
