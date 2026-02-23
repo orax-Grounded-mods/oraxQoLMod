@@ -154,8 +154,8 @@ function CheckForUE4SS()
   -- Two UE4SS versions installed
   if ((ue4ssdll or dwmapidll) and (xinput13dll or xinput14dll)) then
     local msg = "Two UE4SS versions installed\n" .. "UE4SS 3.0 uses two new dlls: UE4SS.dll and dwmapi.dll\n" ..
-                  "and no longer uses the older xinput1_3.dll (or xinput1_4.dll).\n" ..
-                  "You have to delete xinput1_3.dll and xinput1_4.dll."
+                    "and no longer uses the older xinput1_3.dll (or xinput1_4.dll).\n" ..
+                    "You have to delete xinput1_3.dll and xinput1_4.dll."
     print(msg)
     ExecuteWithDelay(10000, function()
       ShowMessage(msg)
@@ -165,8 +165,8 @@ function CheckForUE4SS()
   -- UE4SS v2 installed
   if (xinput13dll or xinput14dll) then
     local msg = "UE4SS v2 installed\n" .. "It look like UE4SS v2 is installed.\n" ..
-                  "This mod requires UE4SS v3 for some features.\n" ..
-                  "Remember that you have to uninstall UE4SS v2 before installing UE4SS v3."
+                    "This mod requires UE4SS v3 for some features.\n" ..
+                    "Remember that you have to uninstall UE4SS v2 before installing UE4SS v3."
     print(msg)
     ExecuteWithDelay(15000, function()
       ShowMessage(msg)
@@ -260,7 +260,7 @@ local function CancelNearbyBlueprints()
   end
 
   local count =
-    survivalGameplayStatics:GetCancelNearbyBlueprintsCount(LocalPlayerCharacter, CancelNearbyBlueprintsRange)
+      survivalGameplayStatics:GetCancelNearbyBlueprintsCount(LocalPlayerCharacter, CancelNearbyBlueprintsRange)
   print(tostring(count))
   if count == 0 then
     ShowMessage("No nearby blueprints were found", "icon_CancelBuild")
@@ -282,10 +282,10 @@ local function SetDayTimeMultiplier(isDayTime)
   local multiplier = 1
   if DayLengthMultiplier ~= nil and isDayTime then
     multiplier = math.abs(DayLengthMultiplier) ^
-                   ((DayLengthMultiplier > 0 and 1 or 0) - (DayLengthMultiplier < 0 and 1 or 0))
+                     ((DayLengthMultiplier > 0 and 1 or 0) - (DayLengthMultiplier < 0 and 1 or 0))
   elseif NightLengthMultiplier ~= nil and not isDayTime then
     multiplier = math.abs(NightLengthMultiplier) ^
-                   ((NightLengthMultiplier > 0 and 1 or 0) - (NightLengthMultiplier < 0 and 1 or 0))
+                     ((NightLengthMultiplier > 0 and 1 or 0) - (NightLengthMultiplier < 0 and 1 or 0))
   end
   calendarComponent.GameToRealTimeRatio = gameToRealTimeRatio / multiplier
 end
@@ -386,12 +386,12 @@ local function UpdatePlayer(player)
 
   if PlayerSprintSpeedMultiplier ~= nil then
     player.CharMovementComponent.MaxSprintSpeed = player.CharMovementComponent.MaxSprintSpeed *
-                                                    PlayerSprintSpeedMultiplier
+                                                      PlayerSprintSpeedMultiplier
   end
 
   if PlayerSwimSpeedMultiplier ~= nil then
     player.CharMovementComponent.MaxSwimSprintSpeed = player.CharMovementComponent.MaxSwimSprintSpeed *
-                                                        PlayerSwimSpeedMultiplier
+                                                          PlayerSwimSpeedMultiplier
   end
 end
 
@@ -434,7 +434,7 @@ local function UpdateGlobalItemData(globalItemData)
   -- Stack size
   if StackSizeModIsEnabled == true then
     local stackSizeValue =
-      '(((TagName="StackSize.Default"),$Default),((TagName="StackSize.Ammo"),$Ammo),((TagName="StackSize.Single"),$Single),((TagName="StackSize.Food"),$Food),((TagName="StackSize.Resource"),$Resource),((TagName="StackSize.LargeResource"),$LargeResource),((TagName="StackSize.UpgradeStones"),$UpgradeStones))'
+        '(((TagName="StackSize.Default"),$Default),((TagName="StackSize.Ammo"),$Ammo),((TagName="StackSize.Single"),$Single),((TagName="StackSize.Food"),$Food),((TagName="StackSize.Resource"),$Resource),((TagName="StackSize.LargeResource"),$LargeResource),((TagName="StackSize.UpgradeStones"),$UpgradeStones))'
 
     stackSizeValue = string.gsub(stackSizeValue, "%$(%w+)", StackSize)
 
@@ -524,7 +524,7 @@ end
 local function UpdateGlobalBuildingData(globalBuildingData)
   -- Coziness levels
   if CozinessLevel1 ~= nil or CozinessLevel2 ~= nil or CozinessLevel3 ~= nil or CozinessLevel4 ~= nil or CozinessLevel5 ~=
-    nil then
+      nil then
     local cozinessLevels = globalBuildingData.CozinessLevels
 
     cozinessLevels:ForEach(function(index, elem)
@@ -648,7 +648,7 @@ local function OnFirstInit()
   -- Bounce Web (trampoline)
   if BounceWebMod.Enable == true then
     local trampolineCustomProperties = StaticFindObject(
-      "/Game/Design/CustomizablePropertyData/TrampolineCustomProperties.TrampolineCustomProperties")
+        "/Game/Design/CustomizablePropertyData/TrampolineCustomProperties.TrampolineCustomProperties")
 
     ---@type TArray
     local customProperties = trampolineCustomProperties.CustomProperties
@@ -704,8 +704,8 @@ local function OnFirstInit()
 
       if ScienceAmountMultiplier ~= nil then
         local scienceAmountAddedNew = math.min(partyComponent.ScienceFound + scienceAmountAdded *
-                                                 ScienceAmountMultiplier, ScienceAmountMax) -
-                                        partyComponent.ScienceFound
+                                                   ScienceAmountMultiplier, ScienceAmountMax) -
+                                          partyComponent.ScienceFound
         ScienceAmount:set(scienceAmountAddedNew)
 
         local diff = scienceAmountAddedNew - scienceAmountAdded
@@ -746,22 +746,22 @@ local function OnFirstInit()
     end
 
     RegisterHook("/Game/UI/StatusEffects/UI_StatusEffectTimer.UI_StatusEffectTimer_C:Initialize",
-      function(self, statusEffectUParam, addedThisFrameUParam)
-        local statusEffect = statusEffectUParam:get()
-        local addedThisFrame = addedThisFrameUParam:get()
+        function(self, statusEffectUParam, addedThisFrameUParam)
+          local statusEffect = statusEffectUParam:get()
+          local addedThisFrame = addedThisFrameUParam:get()
 
-        -- check if the effect has just been added
-        if addedThisFrame then
-          SetCustomTimeElapsed(statusEffect)
-        end
-      end)
+          -- check if the effect has just been added
+          if addedThisFrame then
+            SetCustomTimeElapsed(statusEffect)
+          end
+        end)
 
     RegisterHook("/Game/UI/StatusEffects/UI_StatusEffectTimer.UI_StatusEffectTimer_C:OnTimerReset",
-      function(self, statusEffectUParam)
-        local statusEffect = statusEffectUParam:get()
+        function(self, statusEffectUParam)
+          local statusEffect = statusEffectUParam:get()
 
-        SetCustomTimeElapsed(statusEffect)
-      end)
+          SetCustomTimeElapsed(statusEffect)
+        end)
   end
 end
 
@@ -874,7 +874,7 @@ end)
 
 -- Bird (Crow)
 if BirdLandedTimeLowerBound ~= nil or BirdLandedTimeUpperBound ~= nil or BirdTimeBetweenSpawnsLowerBound ~= nil or
-  BirdTimeBetweenSpawnsUpperBound ~= nil or BirdFlySpeed ~= nil then
+    BirdTimeBetweenSpawnsUpperBound ~= nil or BirdFlySpeed ~= nil then
   NotifyOnNewObject("/Script/Maine.Bird", function(self)
     ExecuteWithDelay(2000, function()
       self.LandedTime.LowerBound.Value = BirdLandedTimeLowerBound -- default: 120.0
@@ -947,7 +947,7 @@ if ToggleBuildAnywhereModKey ~= nil then
     local building = self:get()
 
     if building.AnchoredSurface == EBuildingGridSurfaceType.None or building.AnchoredSurface ==
-      EBuildingGridSurfaceType.Invalid then
+        EBuildingGridSurfaceType.Invalid then
       building.AnchoredSurface = EBuildingGridSurfaceType.Default
     end
 
@@ -998,38 +998,38 @@ local function ToggleDropMod()
 end
 
 if LogStorageCapacity ~= nil or PlankStorageCapacity ~= nil or LargePlankStorageCapacity ~= nil or
-  LargeLogStorageCapacity ~= nil then
+    LargeLogStorageCapacity ~= nil then
   NotifyOnNewObject("/Script/Maine.TypeRestrictedStorageBuilding", function(createdObject)
     if LogStorageCapacity ~= nil and
-      createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_LogStorage.BP_LogStorage_C") then
+        createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_LogStorage.BP_LogStorage_C") then
       createdObject.Capacity = LogStorageCapacity
     elseif PlankStorageCapacity ~= nil and
-      createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_PlankStorage.BP_PlankStorage_C") then
+        createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_PlankStorage.BP_PlankStorage_C") then
       createdObject.Capacity = PlankStorageCapacity
     elseif LargePlankStorageCapacity ~= nil and
-      createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_PlankStorage_Tier3.BP_PlankStorage_Tier3_C") then
+        createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_PlankStorage_Tier3.BP_PlankStorage_Tier3_C") then
       createdObject.Capacity = LargePlankStorageCapacity
     elseif LargeLogStorageCapacity ~= nil and
-      createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_LogStorage_Tier3.BP_LogStorage_Tier3_C") then
+        createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_LogStorage_Tier3.BP_LogStorage_Tier3_C") then
       createdObject.Capacity = LargeLogStorageCapacity
     end
   end)
 end
 
 if SmallStorageCapacity ~= nil or BigStorageCapacity ~= nil or LargeStorageCapacity ~= nil or FridgeStorageCapacity ~=
-  nil then
+    nil then
   NotifyOnNewObject("/Script/Maine.StorageBuilding", function(createdObject)
     if SmallStorageCapacity ~= nil and
-      createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_Storage.BP_Storage_C") then
+        createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_Storage.BP_Storage_C") then
       createdObject.InventoryComponent.MaxSize = SmallStorageCapacity
     elseif BigStorageCapacity ~= nil and
-      createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_Storage_Big.BP_Storage_Big_C") then
+        createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_Storage_Big.BP_Storage_Big_C") then
       createdObject.InventoryComponent.MaxSize = BigStorageCapacity
     elseif LargeStorageCapacity ~= nil and
-      createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_Storage_Tier3.BP_Storage_Tier3_C") then
+        createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_Storage_Tier3.BP_Storage_Tier3_C") then
       createdObject.InventoryComponent.MaxSize = LargeStorageCapacity
     elseif FridgeStorageCapacity ~= nil and
-      createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_StorageFridge.BP_StorageFridge_C") then
+        createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_StorageFridge.BP_StorageFridge_C") then
       createdObject.InventoryComponent.MaxSize = FridgeStorageCapacity
     end
   end)
@@ -1209,7 +1209,7 @@ if HaulingCapacity ~= nil then
     local character = component:GetOuter()
     if character:IsA(characterClass) then
       playerEffects[character:GetFullName()] = character.StatusEffectComponent:GetValueForStat(
-        EPlayerStatType.ProcessItem)
+          EPlayerStatType.ProcessItem)
     end
   end)
   RegisterHook("/Script/Maine.HaulingComponent:GetAdjustedCapacity", function(self)
@@ -1245,19 +1245,19 @@ end
 
 if HandyGnatInteractionEnable == true then
   RegisterHook("/Script/Maine.InteractableInterface:IsInteractionEnabledForBuilder",
-    function(self, channel, instigatedBy, interactionType)
-      if channel:get() ~= EInteractionChannel.Primary then
-        return
-      end
-
-      local type = interactionType:get()
-
-      for i, v in ipairs(HandyGnatInteractionFilter) do
-        if type == v then
-          return EInteractionState.Enabled
+      function(self, channel, instigatedBy, interactionType)
+        if channel:get() ~= EInteractionChannel.Primary then
+          return
         end
-      end
-    end)
+
+        local type = interactionType:get()
+
+        for i, v in ipairs(HandyGnatInteractionFilter) do
+          if type == v then
+            return EInteractionState.Enabled
+          end
+        end
+      end)
 end
 
 -- Always allowed to open the SCA.B menu
@@ -1370,7 +1370,7 @@ if ModRef:GetSharedVariable(ModName .. "_IsScriptLoaded") == true then
   for Index, Instance in ipairs(SurvivalPlayerCharacterInstances) do
     if not Instance:IsA(StaticFindObject("/Script/Maine.SurvivalPlayerCharacter")) then
       print(Instance:GetFName():ToString() ..
-              " is not an instance of the class '/Script/Maine.SurvivalPlayerCharacter'.")
+                " is not an instance of the class '/Script/Maine.SurvivalPlayerCharacter'.")
       return
     end
     -- normally triggered on a new SurvivalPlayerCharacter instance
