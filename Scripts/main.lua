@@ -3,11 +3,18 @@
     The original QoL mod for Grounded was created by TheLich:
     https://www.nexusmods.com/grounded/mods/82 (Configurable QoL mod)
 ]] --
+
+
 ModName = "oraxQoLMod"
 print(ModName .. " init\n")
 
 require("constants")
 require("utils")
+
+local CharacterClass = StaticFindObject("/Script/Maine.SurvivalPlayerCharacter")
+if not CharacterClass:IsValid() or CharacterClass:type() ~= "UClass" then
+  print("[oraxQoLMod] ERROR: Unable find SurvivalPlayerCharacter.")
+end ---@cast CharacterClass UClass
 
 -- Test if OptionsFile == nil, because we could define OptionsFile in another script (ex: tests scripts).
 if OptionsFile == nil then
@@ -65,14 +72,17 @@ DropChanceMin = {}
 
 dofile(OptionsFile)
 
-local LocalPlayerCharacter = nil
+local LocalPlayerCharacter = CreateInvalidObject()
+local CalendarComponent = CreateInvalidObject()
 local playerEffects = {}
 local nodeUpdated = {}
 local initEvent = false
-local calendarComponent = nil
 local gameToRealTimeRatio = 30
 
-cache = {}
+---@cast LocalPlayerCharacter ASurvivalPlayerCharacter
+---@cast CalendarComponent UCalendarComponent
+
+local cache = {}
 cache.objects = {}
 cache.names = {
   ["engine"] = { "Engine", false },
@@ -90,7 +100,7 @@ cache.names = {
 
 cache.mt = {}
 cache.mt.__index = function(obj, key)
-  local newObj = obj.objects[key]
+  local newObj = obj.objects[key] ---@type UObject?
   if newObj == nil or not newObj:IsValid() then
     local className, isStatic = table.unpack(obj.names[key])
     if isStatic then
@@ -276,7 +286,7 @@ local function CancelNearbyBlueprints()
 end
 
 local function SetDayTimeMultiplier(isDayTime)
-  if calendarComponent == nil or not calendarComponent:IsValid() then
+  if CalendarComponent == nil or not CalendarComponent:IsValid() then
     return
   end
   local multiplier = 1
@@ -287,7 +297,7 @@ local function SetDayTimeMultiplier(isDayTime)
     multiplier = math.abs(NightLengthMultiplier) ^
         ((NightLengthMultiplier > 0 and 1 or 0) - (NightLengthMultiplier < 0 and 1 or 0))
   end
-  calendarComponent.GameToRealTimeRatio = gameToRealTimeRatio / multiplier
+  CalendarComponent.GameToRealTimeRatio = gameToRealTimeRatio / multiplier
 end
 
 local function UpdatePlayer(player)
@@ -465,9 +475,9 @@ local function UpdateGameState(gameState)
     return
   end
 
-  calendarComponent = gameState.CalendarComponent
+  CalendarComponent = gameState.CalendarComponent
   if DayLengthMultiplier ~= nil or NightLengthMultiplier ~= nil then
-    SetDayTimeMultiplier(calendarComponent:IsDayTime())
+    SetDayTimeMultiplier(CalendarComponent:IsDayTime())
   end
 end
 
@@ -649,8 +659,8 @@ local function OnFirstInit()
   if BounceWebMod.Enable == true then
     local trampolineCustomProperties = StaticFindObject(
       "/Game/Design/CustomizablePropertyData/TrampolineCustomProperties.TrampolineCustomProperties")
+    ---@cast trampolineCustomProperties UCustomPropertyDataAsset
 
-    ---@type TArray
     local customProperties = trampolineCustomProperties.CustomProperties
 
     customProperties:ForEach(function(index, elem)
@@ -670,7 +680,7 @@ local function OnFirstInit()
 
   -- Raw Science
   --
-  -- fix negative value of ScienceFound (current Raw Science)
+  -- This should fix negative value of ScienceFound (current Raw Science).
   -- valid values: 0 to 2147483647
   if partyComponent.ScienceFound < 1 then
     partyComponent.ScienceFound = 0
@@ -691,21 +701,23 @@ local function OnFirstInit()
       ScienceAmountMax = math.min(signedInt32Max, ScienceAmountMax)
     end
 
+    ---@param self RemoteUnrealParam
+    ---@param ScienceAmount RemoteUnrealParam
     RegisterHook("/Script/Maine.PartyComponent:ServerAddScienceFound", function(self, ScienceAmount)
-      local partyComponent = self:get()
-      local scienceAmountAdded = ScienceAmount:get()
+      local partyComp = self:get() ---@type UPartyComponent
+      local scienceAmountAdded = ScienceAmount:get() ---@type int32
 
       -- bugged cases
-      if partyComponent.ScienceFound < 0 or scienceAmountAdded < 0 then
-        partyComponent.ScienceFound = ScienceAmountMax
+      if partyComp.ScienceFound < 0 or scienceAmountAdded < 0 then
+        partyComp.ScienceFound = ScienceAmountMax
         ScienceAmount:set(0)
         return
       end
 
       if ScienceAmountMultiplier ~= nil then
-        local scienceAmountAddedNew = math.min(partyComponent.ScienceFound + scienceAmountAdded *
+        local scienceAmountAddedNew = math.min(partyComp.ScienceFound + scienceAmountAdded *
               ScienceAmountMultiplier, ScienceAmountMax) -
-            partyComponent.ScienceFound
+            partyComp.ScienceFound
         ScienceAmount:set(scienceAmountAddedNew)
 
         local diff = scienceAmountAddedNew - scienceAmountAdded
@@ -746,9 +758,12 @@ local function OnFirstInit()
     end
 
     RegisterHook("/Game/UI/StatusEffects/UI_StatusEffectTimer.UI_StatusEffectTimer_C:Initialize",
+      ---@param self RemoteUnrealParam
+      ---@param statusEffectUParam RemoteUnrealParam
+      ---@param addedThisFrameUParam RemoteUnrealParam
       function(self, statusEffectUParam, addedThisFrameUParam)
-        local statusEffect = statusEffectUParam:get()
-        local addedThisFrame = addedThisFrameUParam:get()
+        local statusEffect = statusEffectUParam:get() ---@type UStatusEffect
+        local addedThisFrame = addedThisFrameUParam:get() ---@type boolean
 
         -- check if the effect has just been added
         if addedThisFrame then
@@ -757,8 +772,10 @@ local function OnFirstInit()
       end)
 
     RegisterHook("/Game/UI/StatusEffects/UI_StatusEffectTimer.UI_StatusEffectTimer_C:OnTimerReset",
+      ---@param self RemoteUnrealParam
+      ---@param statusEffectUParam RemoteUnrealParam
       function(self, statusEffectUParam)
-        local statusEffect = statusEffectUParam:get()
+        local statusEffect = statusEffectUParam:get() ---@type UStatusEffect
 
         SetCustomTimeElapsed(statusEffect)
       end)
@@ -769,10 +786,11 @@ local function OnFirstMainMenu()
   print(ModName .. " OnFirstMainMenu()\n")
 
   -- Stop stealing food
+  ---@param self ABP_WorldItem_C
+  ---@diagnostic disable-next-line: redundant-parameter
   NotifyOnNewObject("/Game/Blueprints/Items/BaseBlueprints/BP_WorldItem.BP_WorldItem_C", function(self)
     ExecuteWithDelay(StopStealingFood.Delay, function()
-      if self:IsValid() and self.bProcessingItem == true and self.Attraction:IsValid() and
-          self.Attraction.AdvertisedActions:IsValid() then
+      if self:IsValid() and self.bProcessingItem == true and self.Attraction:IsValid() then
         self.Attraction.AdvertisedActions:Empty()
       end
     end)
@@ -801,6 +819,7 @@ local function OnMainMenu()
   end)
 end
 
+---@param player ASurvivalPlayerCharacter
 local function OnNewSurvivalPlayerCharacter(player)
   playerEffects[player:GetFullName()] = player.StatusEffectComponent:GetValueForStat(EPlayerStatType.ProcessItem)
 
@@ -846,11 +865,15 @@ local function Init()
   end)
 end
 
+---@param player ASurvivalPlayerCharacter
+---@diagnostic disable-next-line: redundant-parameter
 NotifyOnNewObject("/Script/Maine.SurvivalPlayerCharacter", function(player)
   OnNewSurvivalPlayerCharacter(player)
 end)
 
 -- Handy Gnat
+---@param builder UBuilderMovementComponent
+---@diagnostic disable-next-line: redundant-parameter
 NotifyOnNewObject("/Script/Maine.BuilderMovementComponent", function(builder)
   ExecuteWithDelay(1000, function()
     if HandyGnatMaxFlySpeed ~= nil then
@@ -877,15 +900,27 @@ end)
 -- Bird (Crow)
 if BirdLandedTimeLowerBound ~= nil or BirdLandedTimeUpperBound ~= nil or BirdTimeBetweenSpawnsLowerBound ~= nil or
     BirdTimeBetweenSpawnsUpperBound ~= nil or BirdFlySpeed ~= nil then
+  ---@param self ABird
+  ---@diagnostic disable-next-line: redundant-parameter
   NotifyOnNewObject("/Script/Maine.Bird", function(self)
     ExecuteWithDelay(2000, function()
-      self.LandedTime.LowerBound.Value = BirdLandedTimeLowerBound               -- default: 120.0
-      self.LandedTime.UpperBound.Value = BirdLandedTimeUpperBound               -- default: 300.0
+      if BirdLandedTimeLowerBound then
+        self.LandedTime.LowerBound.Value = BirdLandedTimeLowerBound -- default: 120.0
+      end
 
-      self.TimeBetweenSpawns.LowerBound.Value = BirdTimeBetweenSpawnsLowerBound -- default: 400.0
-      self.TimeBetweenSpawns.UpperBound.Value = BirdTimeBetweenSpawnsUpperBound -- default: 800.0
+      if BirdLandedTimeUpperBound then
+        self.LandedTime.UpperBound.Value = BirdLandedTimeUpperBound -- default: 300.0
+      end
 
-      self.FlySpeed = BirdFlySpeed                                              -- 20000.0
+      if BirdTimeBetweenSpawnsLowerBound then
+        self.TimeBetweenSpawns.LowerBound.Value = BirdTimeBetweenSpawnsLowerBound -- default: 400.0
+      end
+
+      if BirdTimeBetweenSpawnsUpperBound then
+        self.TimeBetweenSpawns.UpperBound.Value = BirdTimeBetweenSpawnsUpperBound -- default: 800.0
+      end
+
+      self.FlySpeed = BirdFlySpeed -- 20000.0
     end)
   end)
 end
@@ -893,6 +928,7 @@ end
 -- [DEPRECATED: use StatusEffectDuration instead]
 -- https://grounded.fandom.com/wiki/Status_Effects#Trickle_Regen
 if SmallHoTEffect_TimeElapsed ~= nil then
+  ---@param self RemoteUnrealParam
   RegisterHook("/Script/Maine.StatusEffect:GetDataHandle", function(self)
     local effect = self:get()
 
@@ -904,8 +940,11 @@ end
 
 -- [DEPRECATED: use StatusEffectDuration instead]
 if SmallHoTEffect_TimeElapsed__2 ~= nil then
+  ---@param self RemoteUnrealParam
+  ---@param owner RemoteUnrealParam
+  ---@param statusEffect RemoteUnrealParam
   RegisterHook("/Script/Maine.HealthComponent:OnStatusEffectChanged", function(self, owner, statusEffect)
-    local effect = statusEffect:get()
+    local effect = statusEffect:get() ---@type UStatusEffect
 
     if effect.StatusEffectRowHandle.RowName:ToString() == "SmallHoT" then
       effect.TimeElapsed = SmallHoTEffect_TimeElapsed__2
@@ -915,8 +954,9 @@ end
 
 -- Infinite power (for torch) - https://grounded.fandom.com/wiki/Category:Tools/Light
 if InfiniteItemPower == true then
+  ---@param self RemoteUnrealParam
   RegisterHook("/Script/Maine.Item:GetIsPowerOn", function(self)
-    local item = self:get()
+    local item = self:get() ---@type UItem
 
     ExecuteWithDelay(2000, function()
       if item:IsValid() then
@@ -927,13 +967,16 @@ if InfiniteItemPower == true then
   end)
 end
 if InfiniteItemPower__2 == true then
+  ---@param self RemoteUnrealParam
   RegisterHook("/Script/Maine.Item:GetPowerPercentage", function(self)
-    return 1.0
+    return 1.0 ---@diagnostic disable-line: redundant-return-value
   end)
 end
 
 -- Production
 if MaxProductionItems ~= nil then
+  ---@param building AProductionBuilding
+  ---@diagnostic disable-next-line: redundant-parameter
   NotifyOnNewObject("/Script/Maine.ProductionBuilding", function(building)
     building.MaxProductionItems = MaxProductionItems
   end)
@@ -941,6 +984,7 @@ end
 
 -- Build anywhere
 if ToggleBuildAnywhereModKey ~= nil then
+  ---@param self RemoteUnrealParam
   RegisterHook("/Script/Maine.Building:UpdateCollisionStateChange", function(self)
     if not IsBuildAnywhereEnabled then
       return
@@ -1001,6 +1045,8 @@ end
 
 if LogStorageCapacity ~= nil or PlankStorageCapacity ~= nil or LargePlankStorageCapacity ~= nil or
     LargeLogStorageCapacity ~= nil then
+  ---@param createdObject ATypeRestrictedStorageBuilding
+  ---@diagnostic disable-next-line: redundant-parameter
   NotifyOnNewObject("/Script/Maine.TypeRestrictedStorageBuilding", function(createdObject)
     if LogStorageCapacity ~= nil and
         createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_LogStorage.BP_LogStorage_C") then
@@ -1018,42 +1064,49 @@ if LogStorageCapacity ~= nil or PlankStorageCapacity ~= nil or LargePlankStorage
   end)
 end
 
-if SmallStorageCapacity ~= nil or BigStorageCapacity ~= nil or LargeStorageCapacity ~= nil or FridgeStorageCapacity ~=
-    nil then
+if SmallStorageCapacity ~= nil or BigStorageCapacity ~= nil or LargeStorageCapacity ~= nil or FridgeStorageCapacity ~= nil then
+  ---@param createdObject AStorageBuilding
+  ---@diagnostic disable-next-line: redundant-parameter
   NotifyOnNewObject("/Script/Maine.StorageBuilding", function(createdObject)
-    if SmallStorageCapacity ~= nil and
-        createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_Storage.BP_Storage_C") then
+    if SmallStorageCapacity ~= nil and createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_Storage.BP_Storage_C") then
+      ---@cast createdObject ABP_Storage_C
       createdObject.InventoryComponent.MaxSize = SmallStorageCapacity
-    elseif BigStorageCapacity ~= nil and
-        createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_Storage_Big.BP_Storage_Big_C") then
+    elseif BigStorageCapacity ~= nil and createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_Storage_Big.BP_Storage_Big_C") then
+      ---@cast createdObject  ABP_Storage_Big_C
       createdObject.InventoryComponent.MaxSize = BigStorageCapacity
-    elseif LargeStorageCapacity ~= nil and
-        createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_Storage_Tier3.BP_Storage_Tier3_C") then
+    elseif LargeStorageCapacity ~= nil and createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_Storage_Tier3.BP_Storage_Tier3_C") then
+      ---@cast createdObject ABP_Storage_Tier3_C
       createdObject.InventoryComponent.MaxSize = LargeStorageCapacity
-    elseif FridgeStorageCapacity ~= nil and
-        createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_StorageFridge.BP_StorageFridge_C") then
+    elseif FridgeStorageCapacity ~= nil and createdObject:IsA("/Game/Blueprints/Items/Buildings/Storage/BP_StorageFridge.BP_StorageFridge_C") then
       createdObject.InventoryComponent.MaxSize = FridgeStorageCapacity
     end
   end)
 end
 
 if DewCollectorAmountPerHour ~= nil then
+  ---@param createdObject AFaucetBuilding
+  ---@diagnostic disable-next-line: redundant-parameter
   NotifyOnNewObject("/Script/Maine.FaucetBuilding", function(createdObject)
     if createdObject:IsA("/Game/Blueprints/Items/Buildings/BP_DewCollector.BP_DewCollector_C") then
+      ---@cast createdObject ABP_DewCollector_C
       createdObject.FillAmountPerHour = DewCollectorAmountPerHour
     end
   end)
 end
 
+---@diagnostic disable-next-line: redundant-parameter
 NotifyOnNewObject("/Script/Maine.ZiplineAnchorBuilding", function(createdObject)
   if createdObject:IsA("/Game/Blueprints/Items/Buildings/BP_GroundZiplineAnchor_Fixed.BP_GroundZiplineAnchor_Fixed_C") then
+    ---@cast createdObject ABP_GroundZiplineAnchor_Fixed_C
     createdObject.bPlayerCanInteract = true
   end
 end)
 
 if MaxActiveMutations ~= nil then
+  ---@diagnostic disable-next-line: redundant-parameter
   NotifyOnNewObject("/Script/Maine.SurvivalPlayerState", function(createdObject)
     if createdObject:IsA("/Game/Blueprints/Player/BP_SurvivalPlayerState.BP_SurvivalPlayerState_C") then
+      ---@cast createdObject ABP_SurvivalPlayerState_C
       createdObject.PerkComponent.MaxEquippedPerks = MaxActiveMutations
     end
   end)
@@ -1109,6 +1162,7 @@ if IsDropModEnabled then
     return text
   end
 
+  ---@param self RemoteUnrealParam
   RegisterHook("/Script/Maine.LootComponent:OnDeath", function(self)
     if not IsDropModEnabled then
       return
@@ -1195,12 +1249,16 @@ if IsDropModEnabled then
 end
 
 if DeconstructPercentage ~= nil then
+  ---@param building ABuilding
+  ---@diagnostic disable-next-line: redundant-parameter
   NotifyOnNewObject("/Script/Maine.Building", function(building)
     building.DropIngredientsPercentage = math.min(1, DeconstructPercentage)
   end)
 end
 
 if ProductionSpeedMultiplier ~= nil or ProductionItems ~= nil then
+  ---@param createdObject AProductionBuilding
+  ---@diagnostic disable-next-line: redundant-parameter
   NotifyOnNewObject("/Script/Maine.ProductionBuilding", function(createdObject)
     if ProductionSpeedMultiplier ~= nil then
       createdObject.ProductionTime = createdObject.ProductionTime / math.max(0.01, ProductionSpeedMultiplier)
@@ -1211,30 +1269,34 @@ if ProductionSpeedMultiplier ~= nil or ProductionItems ~= nil then
   end)
 end
 
-local characterClass = StaticFindObject("/Script/Maine.SurvivalPlayerCharacter")
+
 if HaulingCapacity ~= nil then
+  ---@param self RemoteUnrealParam
   RegisterHook("/Script/Maine.HaulingComponent:OnStatusEffectChanged", function(self)
     local component = self:get()
     local character = component:GetOuter()
-    if character:IsA(characterClass) then
+    if character:IsA(CharacterClass) then
       playerEffects[character:GetFullName()] = character.StatusEffectComponent:GetValueForStat(
         EPlayerStatType.ProcessItem)
     end
   end)
+  ---@param self RemoteUnrealParam
   RegisterHook("/Script/Maine.HaulingComponent:GetAdjustedCapacity", function(self)
-    local component = self:get()
+    local component = self:get() ---@type UHaulingComponent
     local parent = component:GetOuter()
-    if parent:IsA(characterClass) then
+    if parent:IsA(CharacterClass) then
       local capacity = playerEffects[parent:GetFullName()]
       if type(capacity) == "number" then
-        return HaulingCapacity + capacity
+        return HaulingCapacity + capacity ---@diagnostic disable-line: redundant-return-value
       end
-      return HaulingCapacity
+      return HaulingCapacity ---@diagnostic disable-line: redundant-return-value
     end
   end)
 end
 
 if DisableFOG or DisableDOF then
+  ---@param createdObject ABP_TimeOfDayLighting_C
+  ---@diagnostic disable-next-line: redundant-parameter
   NotifyOnNewObject("/Script/Maine.TimeOfDayLightingManager", function(createdObject)
     if DisableFOG then
       createdObject.FogMultiplierRandom = 0
@@ -1246,23 +1308,31 @@ if DisableFOG or DisableDOF then
 end
 
 if DayLengthMultiplier ~= nil or NightLengthMultiplier ~= nil then
+  ---@param self RemoteUnrealParam
+  ---@param isDayParam RemoteUnrealParam
   RegisterHook("/Script/Maine.ZoneManagerComponent:OnDayNightChange", function(self, isDayParam)
-    local isDay = isDayParam:get()
+    local isDay = isDayParam:get() ---@type UZoneManagerComponent
     SetDayTimeMultiplier(isDay)
   end)
 end
 
 if HandyGnatInteractionEnable == true then
   RegisterHook("/Script/Maine.InteractableInterface:IsInteractionEnabledForBuilder",
+    ---@param self RemoteUnrealParam
+    ---@param channel RemoteUnrealParam
+    ---@param instigatedBy RemoteUnrealParam
+    ---@param interactionType RemoteUnrealParam
     function(self, channel, instigatedBy, interactionType)
-      if channel:get() ~= EInteractionChannel.Primary then
+      local ch = channel:get() ---@type EInteractionChannel
+      if ch ~= EInteractionChannel.Primary then
         return
       end
 
-      local type = interactionType:get()
+      local type = interactionType:get() ---@type EInteractionType
 
       for i, v in ipairs(HandyGnatInteractionFilter) do
         if type == v then
+          ---@diagnostic disable-next-line: redundant-return-value
           return EInteractionState.Enabled
         end
       end
@@ -1271,13 +1341,17 @@ end
 
 -- Always allowed to open the SCA.B menu
 if IsOpenQuickMenuAllowed == true then
+  ---@param self RemoteUnrealParam
   RegisterHook("/Script/Maine.WidgetManager:IsOpenQuickMenuAllowed", function(self)
+    ---@diagnostic disable-next-line: redundant-return-value
     return true
   end)
 end
 
 -- Fixes StorageRadius and TypeRestrictedStorageRadius in multiplayer
 if StorageRadius ~= nil or TypeRestrictedStorageRadius ~= nil then
+  ---@param createdObject ASurvivalPlayerCharacter
+  ---@diagnostic disable-next-line: redundant-parameter
   NotifyOnNewObject("/Script/Maine.SurvivalPlayerCharacter", function(createdObject)
     if StorageRadius ~= nil then
       createdObject.ProximityInventoryComponent.StorageRadius = StorageRadius
@@ -1288,6 +1362,7 @@ if StorageRadius ~= nil or TypeRestrictedStorageRadius ~= nil then
   end)
 end
 
+---@diagnostic disable-next-line: redundant-parameter
 NotifyOnNewObject("/Script/Maine.MainMenuWidget", function(object)
   OnMainMenu()
 end)
@@ -1369,9 +1444,10 @@ if ModRef:GetSharedVariable(ModName .. "_IsScriptLoaded") == true then
   if SurvivalPlayerCharacterInstances == nil then
     print("No instances of 'SurvivalPlayerCharacter' were found\n")
     return
-  end
-  for Index, Instance in ipairs(SurvivalPlayerCharacterInstances) do
-    if not Instance:IsA(StaticFindObject("/Script/Maine.SurvivalPlayerCharacter")) then
+  end ---@cast SurvivalPlayerCharacterInstances ASurvivalPlayerCharacter[]
+  for _, Instance in ipairs(SurvivalPlayerCharacterInstances) do
+    local class = StaticFindObject("/Script/Maine.SurvivalPlayerCharacter") ---@cast class UClass
+    if class:type() ~= "UClass" or not Instance:IsA(class) then
       print(Instance:GetFName():ToString() ..
         " is not an instance of the class '/Script/Maine.SurvivalPlayerCharacter'.")
       return
