@@ -363,6 +363,7 @@ MaxActiveMutations = 15          -- default: 2
 --   | ItemDurabilityPenaltyOnDeathPercentage | 0.0  | 0.1    | 0.3  |
 --   | SizzleMultiplier                       | 1.0  | 1.0    | 1.0  |
 --   +----------------------------------------+------+--------+------+
+-- See also: https://grounded.fandom.com/wiki/Game_Modes
 --
 -- ShowGameSettingsValuesInlogs = true
 --HungerMultiplier = 1
