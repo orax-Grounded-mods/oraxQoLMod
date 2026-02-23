@@ -1412,7 +1412,7 @@ if ToggleGamePausedKey ~= nil then
   end
 end
 
-if IsDropModEnabled then
+if IsDropModEnabled == true then
   if ToggleDropModKey ~= nil then
     if ToggleDropModModifierKeys ~= nil then
       RegisterKeyBind(ToggleDropModKey, ToggleDropModModifierKeys, ToggleDropMod)
