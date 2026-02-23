@@ -795,6 +795,12 @@ local function OnMainMenu()
 
     local globalBuildingData = survivalGameplayStatics:GetGlobalBuildingData()
     UpdateGlobalBuildingData(globalBuildingData)
+
+    if IsFirstMainMenu == true then
+      OnFirstMainMenu()
+    end
+
+    IsFirstMainMenu = false
   end)
 end
 
@@ -1281,12 +1287,6 @@ end
 
 NotifyOnNewObject("/Script/Maine.MainMenuWidget", function(object)
   OnMainMenu()
-
-  if IsFirstInit == true then
-    OnFirstMainMenu()
-  end
-
-  IsFirstInit = false
 end)
 
 RegisterHook("/Script/Engine.PlayerController:ClientRestart", Init)
