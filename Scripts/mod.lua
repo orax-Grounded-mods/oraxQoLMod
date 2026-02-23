@@ -461,9 +461,6 @@ local function UpdateGlobalItemData(globalItemData)
   if ItemStackBonusPerTier ~= nil then
     globalItemData.ItemStackBonusPerTier = ItemStackBonusPerTier
   end
-  if MaxItemStackTier ~= nil then
-    globalItemData.MaxItemStackTier = MaxItemStackTier
-  end
   if MaxDropStackSize ~= nil then
     globalItemData.MaxDropStackSize = MaxDropStackSize
   end
