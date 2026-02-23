@@ -6,8 +6,8 @@
 ModName = "oraxQoLMod"
 print(ModName .. " init\n")
 
-require("Mods.oraxQoLMod.Scripts.constants")
-require("Mods.oraxQoLMod.Scripts.utils")
+require("constants")
+require("utils")
 
 -- Test if OptionsFile == nil, because we could define OptionsFile in another script (ex: tests scripts).
 if OptionsFile == nil then
@@ -75,17 +75,17 @@ local gameToRealTimeRatio = 30
 cache = {}
 cache.objects = {}
 cache.names = {
-  ["engine"] = {"Engine", false},
-  ["uiStatics"] = {"/Script/Maine.Default__UserInterfaceStatics", true},
-  ["survivalGameplayStatics"] = {"/Script/Maine.Default__SurvivalGameplayStatics", true},
-  ["gameplayStatics"] = {"/Script/Engine.Default__GameplayStatics", true},
-  ["kismet"] = {"/Script/Engine.Default__KismetSystemLibrary", true},
-  ["icon_Build"] = {"/Game/UI/Images/T_UI_Build.T_UI_Build", true},
-  ["icon_Sleep"] = {"/Game/UI/Images/FlagIcons/T_UI_Flag_Sleep.T_UI_Flag_Sleep", true},
-  ["icon_Zipline"] = {"/Game/Blueprints/Items/Icons/Buildings/ICO_BLDG_Zipline_Anchor.ICO_BLDG_Zipline_Anchor", true},
-  ["icon_CancelBuild"] = {"/Game/UI/Images/ActionIcons/T_UI_CancelBuild.T_UI_CancelBuild", true},
-  ["icon_Science_RS"] = {"/Game/UI/Images/T_UI_Science_MainChunk.T_UI_Science_MainChunk", true},
-  ["icon_ChatStop"] = {"/Game/UI/Images/Chat/T_UI_Chat_Stop.T_UI_Chat_Stop", true}
+  ["engine"] = { "Engine", false },
+  ["uiStatics"] = { "/Script/Maine.Default__UserInterfaceStatics", true },
+  ["survivalGameplayStatics"] = { "/Script/Maine.Default__SurvivalGameplayStatics", true },
+  ["gameplayStatics"] = { "/Script/Engine.Default__GameplayStatics", true },
+  ["kismet"] = { "/Script/Engine.Default__KismetSystemLibrary", true },
+  ["icon_Build"] = { "/Game/UI/Images/T_UI_Build.T_UI_Build", true },
+  ["icon_Sleep"] = { "/Game/UI/Images/FlagIcons/T_UI_Flag_Sleep.T_UI_Flag_Sleep", true },
+  ["icon_Zipline"] = { "/Game/Blueprints/Items/Icons/Buildings/ICO_BLDG_Zipline_Anchor.ICO_BLDG_Zipline_Anchor", true },
+  ["icon_CancelBuild"] = { "/Game/UI/Images/ActionIcons/T_UI_CancelBuild.T_UI_CancelBuild", true },
+  ["icon_Science_RS"] = { "/Game/UI/Images/T_UI_Science_MainChunk.T_UI_Science_MainChunk", true },
+  ["icon_ChatStop"] = { "/Game/UI/Images/Chat/T_UI_Chat_Stop.T_UI_Chat_Stop", true }
 }
 
 cache.mt = {}
@@ -154,8 +154,8 @@ function CheckForUE4SS()
   -- Two UE4SS versions installed
   if ((ue4ssdll or dwmapidll) and (xinput13dll or xinput14dll)) then
     local msg = "Two UE4SS versions installed\n" .. "UE4SS 3.0 uses two new dlls: UE4SS.dll and dwmapi.dll\n" ..
-                    "and no longer uses the older xinput1_3.dll (or xinput1_4.dll).\n" ..
-                    "You have to delete xinput1_3.dll and xinput1_4.dll."
+        "and no longer uses the older xinput1_3.dll (or xinput1_4.dll).\n" ..
+        "You have to delete xinput1_3.dll and xinput1_4.dll."
     print(msg)
     ExecuteWithDelay(10000, function()
       ShowMessage(msg)
@@ -165,8 +165,8 @@ function CheckForUE4SS()
   -- UE4SS v2 installed
   if (xinput13dll or xinput14dll) then
     local msg = "UE4SS v2 installed\n" .. "It look like UE4SS v2 is installed.\n" ..
-                    "This mod requires UE4SS v3 for some features.\n" ..
-                    "Remember that you have to uninstall UE4SS v2 before installing UE4SS v3."
+        "This mod requires UE4SS v3 for some features.\n" ..
+        "Remember that you have to uninstall UE4SS v2 before installing UE4SS v3."
     print(msg)
     ExecuteWithDelay(15000, function()
       ShowMessage(msg)
@@ -282,10 +282,10 @@ local function SetDayTimeMultiplier(isDayTime)
   local multiplier = 1
   if DayLengthMultiplier ~= nil and isDayTime then
     multiplier = math.abs(DayLengthMultiplier) ^
-                     ((DayLengthMultiplier > 0 and 1 or 0) - (DayLengthMultiplier < 0 and 1 or 0))
+        ((DayLengthMultiplier > 0 and 1 or 0) - (DayLengthMultiplier < 0 and 1 or 0))
   elseif NightLengthMultiplier ~= nil and not isDayTime then
     multiplier = math.abs(NightLengthMultiplier) ^
-                     ((NightLengthMultiplier > 0 and 1 or 0) - (NightLengthMultiplier < 0 and 1 or 0))
+        ((NightLengthMultiplier > 0 and 1 or 0) - (NightLengthMultiplier < 0 and 1 or 0))
   end
   calendarComponent.GameToRealTimeRatio = gameToRealTimeRatio / multiplier
 end
@@ -386,12 +386,12 @@ local function UpdatePlayer(player)
 
   if PlayerSprintSpeedMultiplier ~= nil then
     player.CharMovementComponent.MaxSprintSpeed = player.CharMovementComponent.MaxSprintSpeed *
-                                                      PlayerSprintSpeedMultiplier
+        PlayerSprintSpeedMultiplier
   end
 
   if PlayerSwimSpeedMultiplier ~= nil then
     player.CharMovementComponent.MaxSwimSprintSpeed = player.CharMovementComponent.MaxSwimSprintSpeed *
-                                                          PlayerSwimSpeedMultiplier
+        PlayerSwimSpeedMultiplier
   end
 end
 
@@ -434,7 +434,7 @@ local function UpdateGlobalItemData(globalItemData)
   -- Stack size
   if StackSizeModIsEnabled == true then
     local stackSizeValue =
-        '(((TagName="StackSize.Default"),$Default),((TagName="StackSize.Ammo"),$Ammo),((TagName="StackSize.Single"),$Single),((TagName="StackSize.Food"),$Food),((TagName="StackSize.Resource"),$Resource),((TagName="StackSize.LargeResource"),$LargeResource),((TagName="StackSize.UpgradeStones"),$UpgradeStones))'
+    '(((TagName="StackSize.Default"),$Default),((TagName="StackSize.Ammo"),$Ammo),((TagName="StackSize.Single"),$Single),((TagName="StackSize.Food"),$Food),((TagName="StackSize.Resource"),$Resource),((TagName="StackSize.LargeResource"),$LargeResource),((TagName="StackSize.UpgradeStones"),$UpgradeStones))'
 
     stackSizeValue = string.gsub(stackSizeValue, "%$(%w+)", StackSize)
 
@@ -556,7 +556,7 @@ if AOEPickupRadius ~= nil and AOEPickupKey ~= nil then
   local plankClass = nil
   local logClass = nil
   local picking = false
-  local pickupModes = {"All", "Items only", "Logs&PLanks only"}
+  local pickupModes = { "All", "Items only", "Logs&PLanks only" }
 
   local function PickupMode()
     AOEPickupMode = (AOEPickupMode % 3) + 1
@@ -596,7 +596,7 @@ if AOEPickupRadius ~= nil and AOEPickupKey ~= nil then
     picking = true
     local engine = cache.engine
     local kismet = cache.kismet
-    local types = {1}
+    local types = { 1 }
     local pos = LocalPlayerCharacter:K2_GetActorLocation()
     local results = {}
     if kismet:SphereOverlapActors(engine.GameViewport, pos, AOEPickupRadius, types, pickupClass, nil, results) then
@@ -625,14 +625,14 @@ if AOEPickupRadius ~= nil and AOEPickupKey ~= nil then
   end
 
   if AOEPickupModifierKey ~= nil then
-    RegisterKeyBind(AOEPickupKey, {AOEPickupModifierKey}, PickupEvent)
+    RegisterKeyBind(AOEPickupKey, { AOEPickupModifierKey }, PickupEvent)
   else
     RegisterKeyBind(AOEPickupKey, PickupEvent)
   end
 
   if AOEPickupModeKey ~= nil then
     if AOEPickupModeModifierKey ~= nil then
-      RegisterKeyBind(AOEPickupModeKey, {AOEPickupModeModifierKey}, PickupMode)
+      RegisterKeyBind(AOEPickupModeKey, { AOEPickupModeModifierKey }, PickupMode)
     else
       RegisterKeyBind(AOEPickupModeKey, PickupMode)
     end
@@ -648,7 +648,7 @@ local function OnFirstInit()
   -- Bounce Web (trampoline)
   if BounceWebMod.Enable == true then
     local trampolineCustomProperties = StaticFindObject(
-        "/Game/Design/CustomizablePropertyData/TrampolineCustomProperties.TrampolineCustomProperties")
+      "/Game/Design/CustomizablePropertyData/TrampolineCustomProperties.TrampolineCustomProperties")
 
     ---@type TArray
     local customProperties = trampolineCustomProperties.CustomProperties
@@ -704,8 +704,8 @@ local function OnFirstInit()
 
       if ScienceAmountMultiplier ~= nil then
         local scienceAmountAddedNew = math.min(partyComponent.ScienceFound + scienceAmountAdded *
-                                                   ScienceAmountMultiplier, ScienceAmountMax) -
-                                          partyComponent.ScienceFound
+              ScienceAmountMultiplier, ScienceAmountMax) -
+            partyComponent.ScienceFound
         ScienceAmount:set(scienceAmountAddedNew)
 
         local diff = scienceAmountAddedNew - scienceAmountAdded
@@ -746,22 +746,22 @@ local function OnFirstInit()
     end
 
     RegisterHook("/Game/UI/StatusEffects/UI_StatusEffectTimer.UI_StatusEffectTimer_C:Initialize",
-        function(self, statusEffectUParam, addedThisFrameUParam)
-          local statusEffect = statusEffectUParam:get()
-          local addedThisFrame = addedThisFrameUParam:get()
+      function(self, statusEffectUParam, addedThisFrameUParam)
+        local statusEffect = statusEffectUParam:get()
+        local addedThisFrame = addedThisFrameUParam:get()
 
-          -- check if the effect has just been added
-          if addedThisFrame then
-            SetCustomTimeElapsed(statusEffect)
-          end
-        end)
+        -- check if the effect has just been added
+        if addedThisFrame then
+          SetCustomTimeElapsed(statusEffect)
+        end
+      end)
 
     RegisterHook("/Game/UI/StatusEffects/UI_StatusEffectTimer.UI_StatusEffectTimer_C:OnTimerReset",
-        function(self, statusEffectUParam)
-          local statusEffect = statusEffectUParam:get()
+      function(self, statusEffectUParam)
+        local statusEffect = statusEffectUParam:get()
 
-          SetCustomTimeElapsed(statusEffect)
-        end)
+        SetCustomTimeElapsed(statusEffect)
+      end)
   end
 end
 
@@ -872,7 +872,6 @@ NotifyOnNewObject("/Script/Maine.BuilderMovementComponent", function(builder)
       builder.BrakingDecelerationFlying = HandyGnatBrakingDecelerationFlying
     end
   end)
-
 end)
 
 -- Bird (Crow)
@@ -880,13 +879,13 @@ if BirdLandedTimeLowerBound ~= nil or BirdLandedTimeUpperBound ~= nil or BirdTim
     BirdTimeBetweenSpawnsUpperBound ~= nil or BirdFlySpeed ~= nil then
   NotifyOnNewObject("/Script/Maine.Bird", function(self)
     ExecuteWithDelay(2000, function()
-      self.LandedTime.LowerBound.Value = BirdLandedTimeLowerBound -- default: 120.0
-      self.LandedTime.UpperBound.Value = BirdLandedTimeUpperBound -- default: 300.0
+      self.LandedTime.LowerBound.Value = BirdLandedTimeLowerBound               -- default: 120.0
+      self.LandedTime.UpperBound.Value = BirdLandedTimeUpperBound               -- default: 300.0
 
       self.TimeBetweenSpawns.LowerBound.Value = BirdTimeBetweenSpawnsLowerBound -- default: 400.0
       self.TimeBetweenSpawns.UpperBound.Value = BirdTimeBetweenSpawnsUpperBound -- default: 800.0
 
-      self.FlySpeed = BirdFlySpeed -- 20000.0
+      self.FlySpeed = BirdFlySpeed                                              -- 20000.0
     end)
   end)
 end
@@ -1115,8 +1114,8 @@ if IsDropModEnabled then
     -- clean the FName
     -- ex: "BP_Mushroom_Toadstool_B_C_2147421672" -> Mushroom_Toadstool
     name = string.gsub(name, "_%w%f[_]", "") -- _A followed by _ -> _
-    name = string.gsub(name, "_%d+$", "") -- _123456789 -> ""
-    name = string.gsub(name, "^BP_", "") -- BP_ -> ""
+    name = string.gsub(name, "_%d+$", "")    -- _123456789 -> ""
+    name = string.gsub(name, "^BP_", "")     -- BP_ -> ""
 
     -- global values
     local dropAmountMultiplier = GlobalDropAmountMultiplier
@@ -1212,7 +1211,7 @@ if HaulingCapacity ~= nil then
     local character = component:GetOuter()
     if character:IsA(characterClass) then
       playerEffects[character:GetFullName()] = character.StatusEffectComponent:GetValueForStat(
-          EPlayerStatType.ProcessItem)
+        EPlayerStatType.ProcessItem)
     end
   end)
   RegisterHook("/Script/Maine.HaulingComponent:GetAdjustedCapacity", function(self)
@@ -1248,19 +1247,19 @@ end
 
 if HandyGnatInteractionEnable == true then
   RegisterHook("/Script/Maine.InteractableInterface:IsInteractionEnabledForBuilder",
-      function(self, channel, instigatedBy, interactionType)
-        if channel:get() ~= EInteractionChannel.Primary then
-          return
-        end
+    function(self, channel, instigatedBy, interactionType)
+      if channel:get() ~= EInteractionChannel.Primary then
+        return
+      end
 
-        local type = interactionType:get()
+      local type = interactionType:get()
 
-        for i, v in ipairs(HandyGnatInteractionFilter) do
-          if type == v then
-            return EInteractionState.Enabled
-          end
+      for i, v in ipairs(HandyGnatInteractionFilter) do
+        if type == v then
+          return EInteractionState.Enabled
         end
-      end)
+      end
+    end)
 end
 
 -- Always allowed to open the SCA.B menu
@@ -1367,7 +1366,7 @@ if ModRef:GetSharedVariable(ModName .. "_IsScriptLoaded") == true then
   for Index, Instance in ipairs(SurvivalPlayerCharacterInstances) do
     if not Instance:IsA(StaticFindObject("/Script/Maine.SurvivalPlayerCharacter")) then
       print(Instance:GetFName():ToString() ..
-                " is not an instance of the class '/Script/Maine.SurvivalPlayerCharacter'.")
+        " is not an instance of the class '/Script/Maine.SurvivalPlayerCharacter'.")
       return
     end
     -- normally triggered on a new SurvivalPlayerCharacter instance
