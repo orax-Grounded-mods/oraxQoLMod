@@ -228,6 +228,9 @@ StopStealingFood.Enable = false -- enable or disable StopStealingFood | valid va
 StopStealingFood.Delay = 100
 -- end -- Stop stealing food
 
+-- This option disables collisions between players and pets. You can walk through the pets, you will not blocked by them.
+DisablePetCollision = false -- valid values: true, false
+
 -- DropMod (loots from creatures/resources) [BEGIN]
 --
 --[[

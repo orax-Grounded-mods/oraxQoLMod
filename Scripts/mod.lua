@@ -184,6 +184,26 @@ function CheckForUE4SS()
   end
 end
 
+---@param player ABP_SurvivalPlayerCharacter_C
+---@param creature ASurvivalCreature
+local function ignoreCreature(player, creature)
+  if not player:IsValid() or not creature:IsValid() then
+    return
+  end
+
+  player.CapsuleComponent:IgnoreActorWhenMoving(creature, true)
+end
+
+---@param creature ASurvivalCreature
+local function ignoreCreatureForAllPlayers(creature)
+  local players = FindAllOf("SurvivalPlayerCharacter") ---@type ABP_SurvivalPlayerCharacter_C[]?
+  if players then
+    for _, p in ipairs(players) do
+      ignoreCreature(p, creature)
+    end
+  end
+end
+
 local function SetupInteractTimerMod(player)
   if InteractTimerMax ~= nil then
     player.InteractTimerMax = InteractTimerMax
@@ -854,6 +874,13 @@ local function Init()
     UpdateGameState(gameState)
     UpdateModeSettings(gameModeManager)
 
+    local players = FindAllOf("SurvivalPlayerCharacter") ---@type ABP_SurvivalPlayerCharacter_C[]?
+    if players then
+      for _, p in ipairs(players) do
+        ignoreCreatureForAllPlayers(p:GetCurrentPetFull())
+      end
+    end
+
     if IsFirstInit == true then
       OnFirstInit()
     end
@@ -1420,6 +1447,38 @@ if IsDropModEnabled == true then
       RegisterKeyBind(ToggleDropModKey, ToggleDropMod)
     end
   end
+end
+
+if DisablePetCollision == true then
+  RegisterHook("/Script/Maine.PlayerStatsComponent:OnPetTamed",
+    ---@param _self RemoteUnrealParam
+    ---@param _Pet RemoteUnrealParam
+    function(_self, _Pet)
+      local self = _self:get() ---@type UPlayerStatsComponent
+      local Pet = _Pet:get() ---@type ASurvivalCreature
+
+      ignoreCreatureForAllPlayers(Pet)
+    end)
+
+  ---@param _self RemoteUnrealParam
+  RegisterHook("/Script/Maine.SurvivalCreature:HandleTameStateChanged", function(_self)
+    local self = _self:get() ---@type ASurvivalCreature
+    ignoreCreatureForAllPlayers(self)
+  end)
+
+  RegisterHook("/Script/Maine.SurvivalPlayerCharacter:HandleCurrentPetLODActorConvertedToFullActor",
+    ---@param _self RemoteUnrealParam
+    ---@param _LODActor RemoteUnrealParam
+    function(_self, _LODActor)
+      local self = _self:get() ---@type ASurvivalPlayerCharacter
+      local LODActor = _LODActor:get() ---@type UBaseLODActor
+
+      local creature = LODActor.FullActor
+      if creature:IsA("/Script/Maine.SurvivalCreature") then
+        ---@cast creature ASurvivalCreature
+        ignoreCreatureForAllPlayers(creature)
+      end
+    end)
 end
 
 -- The 'ModRef' variable is a global variable that's automatically created
