@@ -650,8 +650,9 @@ if AOEPickupRadius ~= nil and AOEPickupKey ~= nil then
     local kismet = cache.kismet
     local types = { 1 }
     local pos = LocalPlayerCharacter:K2_GetActorLocation()
+    local actorsToIgnore = {}
     local results = {}
-    if kismet:SphereOverlapActors(engine.GameViewport, pos, AOEPickupRadius, types, pickupClass, nil, results) then
+    if kismet:SphereOverlapActors(engine.GameViewport, pos, AOEPickupRadius, types, pickupClass, actorsToIgnore, results) then
       for _, value in ipairs(results) do
         local item = value:get()
         if item and item:IsValid() and ValidForPickup(item) then
