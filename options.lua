@@ -1,15 +1,15 @@
 --[[
     KEYBINDINGS HELP
-    
+
     Key table:         https://docs.ue4ss.com/lua-api/table-definitions/key.html
     ModifierKey table: https://docs.ue4ss.com/lua-api/table-definitions/modifierkey.html
-    
+
     The Key table contains Microsoft virtual key-code strings.
     examples:
         ExampleKey = LEFT_MOUSE_BUTTON
         ExampleKey = A
         ExampleKey = NUM_ZERO
-    
+
     The ModifierKey table contains Microsoft virtual key-code strings that are meant to be modifier keys such as CONTROL and ALT.
     examples:
         ExampleModifierKeys = {ModifierKey.CONTROL} -- CONTROL key
@@ -26,12 +26,12 @@ PlayerSwimSpeed = -1 -- default: 330.0 | -1: MaxSwimSpeed = MaxSprintSwimSpeed
 -- /!\ You might need the "ZIP.R" if it doesn't work.
 --ZiplineIgnoreCollisionDistance = 250 -- default: 250.0
 --ZiplineMaxSpeedMultiplier = 2.5 -- default: 2.5
-ZiplineExitVelocityMultiplier = 0 -- default: 0.5
-ZiplineAscendAccel = 6000 -- default: 600.0
-ZiplineMaxAscendSpeed = 10000 -- default: 1000.0
+ZiplineExitVelocityMultiplier = 0                    -- default: 0.5
+ZiplineAscendAccel = 6000                            -- default: 600.0
+ZiplineMaxAscendSpeed = 10000                        -- default: 1000.0
 -- Zipline -- KEYBINDINGS
-ToggleZiplineModKey = Key.HOME -- https://docs.ue4ss.com/lua-api/table-definitions/key.html
-ToggleZiplineModModifierKeys = {ModifierKey.SHIFT} -- https://docs.ue4ss.com/lua-api/table-definitions/modifierkey.html
+ToggleZiplineModKey = Key.HOME                       -- https://docs.ue4ss.com/lua-api/table-definitions/key.html
+ToggleZiplineModModifierKeys = { ModifierKey.SHIFT } -- https://docs.ue4ss.com/lua-api/table-definitions/modifierkey.html
 
 -- Effect "+Trickle Regen" with "Fiber Bandage" - https://grounded.fandom.com/wiki/Status_Effects#Trickle_Regen
 --SmallHoTEffect_TimeElapsed = -82800 -- [DEPRECATED: use StatusEffectDuration instead] default: 0 (in seconds), 82800 seconds = 23 hours
@@ -45,7 +45,7 @@ StatusEffectDuration.Enable = false -- enable or disable the StatusEffectDuratio
     <name> = <new_duration>
 
     For information: the <name> corresponds to the RowName property in the Table_StatusEffects datatable.
-    
+
   Example:
     SmallHoT = 120 => means that the buff with the name "SmallHoT"
     will now have a duration of 120 seconds.
@@ -64,10 +64,10 @@ StatusEffectDuration.FilteredByName = {
     will now have a duration of 120 seconds.
 ]]
 StatusEffectDuration.FilteredByOriginalDuration = {
-  [50] = 120, -- 120 seconds is 2 minutes
-  [120] = 600, -- 600 seconds is 10 minutes
-  [240] = 1200, -- 1200 seconds is 20 minutes 
-  [900] = 3600 -- 3600 seconds is 1 hour
+  [50] = 120,   -- 120 seconds is 2 minutes
+  [120] = 600,  -- 600 seconds is 10 minutes
+  [240] = 1200, -- 1200 seconds is 20 minutes
+  [900] = 3600  -- 3600 seconds is 1 hour
 }
 -- end -- Status effect duration
 
@@ -76,15 +76,15 @@ InfiniteItemPower = true
 --InfiniteItemPower__2 = true -- Alternative method if the first does not work. Use one or the other.
 
 -- Proximity inventory storage radius
-StorageRadius = 20000 -- default: 2000.0 | chest storage
+StorageRadius = 20000               -- default: 2000.0 | chest storage
 TypeRestrictedStorageRadius = 20000 -- default: 4000.0 | pallet storage
 
 -- Always allowed to open the SCA.B menu. For example, Handy Gnat can open the map.
 IsOpenQuickMenuAllowed = false
 
 -- Handy Gnat https://mmo-wiki.com/grounded/handy-gnat-builder-guide/
-HandyGnatMaxFlySpeed = 4800 -- default: 1200.0
-HandyGnatMaxAcceleration = 8192 -- default: 2048.0
+HandyGnatMaxFlySpeed = 4800         -- default: 1200.0
+HandyGnatMaxAcceleration = 8192     -- default: 2048.0
 HandyGnatBrakingFrictionFactor = 40 -- default: 2.0
 --HandyGnatBrakingFriction = 0 -- default: 0.0
 --HandyGnatBrakingSubStepTime = 0.03 -- default: 0.030303031206131
@@ -92,7 +92,7 @@ HandyGnatBrakingFrictionFactor = 40 -- default: 2.0
 
 HandyGnatInteractionEnable = false -- Don't forget to set to "true" if you want to use this feature. (valid values: true or false)
 HandyGnatInteractionFilter = {
-  1,  -- Pickup | Handy Gnat will be able to use Workbench and set custom marker (name, color, etc.).
+  1,                               -- Pickup | Handy Gnat will be able to use Workbench and set custom marker (name, color, etc.).
   -- 2,  -- Eat
   -- 3,  -- Drink
   -- 4,  -- Cook
@@ -132,17 +132,19 @@ HandyGnatInteractionFilter = {
 --BirdFlySpeed = 20000                  -- default: 20000.0 | Fly speed
 
 -- Player interactions
-InteractTimerMax = 0.3 -- (SUPER BUILD, ...) default: 0.6
-Alt.InteractTimerMax = 0 -- alternative value | you need to use the keybindings below to set this value
-DropInteractTimerMax = 0.3 -- default: 0.6
-Alt.DropInteractTimerMax = 0 -- alternative value
-CancelInteractTimerMax = 0.3 -- (RECYCLE, ...) default: 1.0
-Alt.CancelInteractTimerMax = 0 -- alternative value
-InteractTraceLength = 600 -- default: 300.0 | distance at which you can interact
+InteractTimerMax = 0.3                   -- (SUPER BUILD, ...) default: 0.6
+Alt.InteractTimerMax = 0                 -- alternative value | you need to use the keybindings below to set this value
+DropInteractTimerMax = 0.3               -- default: 0.6
+Alt.DropInteractTimerMax = 0             -- alternative value
+CancelInteractTimerMax = 0.3             -- (RECYCLE, ...) default: 1.0
+Alt.CancelInteractTimerMax = 0           -- alternative value
+InteractTraceLength = 600                -- default: 300.0 | distance at which you can interact
 BuildModeInteractionRangeMultiplier = 10 -- default: 4.0 | multiplier for the distance at which you can build
 -- Player interactions (KEYBINDINGS)
-ToggleInteractTimerModKey = Key.END -- https://docs.ue4ss.com/lua-api/table-definitions/key.html
-ToggleInteractTimerModModifierKeys = {ModifierKey.CONTROL} -- https://docs.ue4ss.com/lua-api/table-definitions/modifierkey.html
+-- https://docs.ue4ss.com/lua-api/table-definitions/key.html
+-- https://docs.ue4ss.com/lua-api/table-definitions/modifierkey.html
+ToggleInteractTimerModKey = Key.END
+ToggleInteractTimerModModifierKeys = { ModifierKey.CONTROL }
 
 -- Production
 MaxProductionItems = 50 -- default: 5 (total capacity)
@@ -151,27 +153,31 @@ MaxProductionItems = 50 -- default: 5 (total capacity)
 -- Its the same function you have in game Menu > Game Repair > Cancel Nearby Blueprints, but with a custom range.
 CancelNearbyBlueprintsRange = 90000
 -- Cancel nearby blueprints (KEYBINDINGS)
-CancelNearbyBlueprintsKey = Key.DEL -- https://docs.ue4ss.com/lua-api/table-definitions/key.html
-CancelNearbyBlueprintsModifierKeys = {ModifierKey.CONTROL} -- https://docs.ue4ss.com/lua-api/table-definitions/modifierkey.html
+-- https://docs.ue4ss.com/lua-api/table-definitions/key.html
+-- https://docs.ue4ss.com/lua-api/table-definitions/modifierkey.html
+CancelNearbyBlueprintsKey = Key.DEL
+CancelNearbyBlueprintsModifierKeys = { ModifierKey.CONTROL }
 
 -- Build anywhere (KEYBINDINGS)
-ToggleBuildAnywhereModKey = Key.NUM_FIVE -- https://docs.ue4ss.com/lua-api/table-definitions/key.html
-ToggleBuildAnywhereModModifierKeys = {ModifierKey.CONTROL} -- https://docs.ue4ss.com/lua-api/table-definitions/modifierkey.html
+-- https://docs.ue4ss.com/lua-api/table-definitions/key.html
+-- https://docs.ue4ss.com/lua-api/table-definitions/modifierkey.html
+ToggleBuildAnywhereModKey = Key.NUM_FIVE
+ToggleBuildAnywhereModModifierKeys = { ModifierKey.CONTROL }
 
 -- Pause/unpause the game (KEYBINDINGS)
 ToggleGamePausedKey = Key.PAUSE -- https://docs.ue4ss.com/lua-api/table-definitions/key.html
---ToggleGamePausedModifierKeys = {ModifierKey.CONTROL} -- https://docs.ue4ss.com/lua-api/table-definitions/modifierkey.html
+-- ToggleGamePausedModifierKeys = { ModifierKey.CONTROL } -- https://docs.ue4ss.com/lua-api/table-definitions/modifierkey.html
 
 -- Stack size
-StackSizeModIsEnabled = true -- true - enable "stack size" modifications below | false or nil - disable "stack size" modifications below
-StackSize.Default = 9999 -- default: 10
-StackSize.Ammo = 9999 -- default: 20 (arrow)
-StackSize.Single = 1 -- default: 1
-StackSize.Food = 9999 -- default: 5 (consumable)
-StackSize.Resource = 9999 -- default: 10 (resource)
+StackSizeModIsEnabled = true   -- true - enable "stack size" modifications below | false or nil - disable "stack size" modifications below
+StackSize.Default = 9999       -- default: 10
+StackSize.Ammo = 9999          -- default: 20 (arrow)
+StackSize.Single = 1           -- default: 1
+StackSize.Food = 9999          -- default: 5 (consumable)
+StackSize.Resource = 9999      -- default: 10 (resource)
 StackSize.LargeResource = 9999 -- default: 5
 StackSize.UpgradeStones = 9999 -- default: 99
-MaxDropStackSize = 9999 -- default: 35
+MaxDropStackSize = 9999        -- default: 35
 
 -- Stack bonus
 --ItemStackBonusPerTier = 5 -- default: 5
@@ -197,23 +203,23 @@ CozinessRange = 4000 -- default: 2000
 -- Bounce Web (trampoline)
 BounceWebMod.Enable = false -- enable or disable the BounceWeb mod | valid values: true, false
 BounceWebMod.BounceIntensity = {
-  DefaultValue = 1.0, -- 1.0
-  SliderMinValue = 0.5, -- 0.5
-  SliderMaxValue = 1.0, -- 1.0
-  SliderStepSize = 0.05, -- 0.05
-  ValueFormat = 1, -- 1 | valid values: 0 (PlainNumber), 1 (Percent)
-  MaxIntegralDigits = 3, -- 3
-  MinFractionalDigits = 1, -- 1
-  MaxFractionalDigits = 1 -- 1
+  DefaultValue = 1.0,       -- 1.0
+  SliderMinValue = 0.5,     -- 0.5
+  SliderMaxValue = 1.0,     -- 1.0
+  SliderStepSize = 0.05,    -- 0.05
+  ValueFormat = 1,          -- 1 | valid values: 0 (PlainNumber), 1 (Percent)
+  MaxIntegralDigits = 3,    -- 3
+  MinFractionalDigits = 1,  -- 1
+  MaxFractionalDigits = 1   -- 1
 }
 BounceWebMod.Angle = {
-  DefaultValue = 0.0, -- 0.0
-  SliderMinValue = -45.0, -- -45.0
-  SliderMaxValue = 45.0, -- 45.0
-  SliderStepSize = 10.0, -- 10.0
-  MaxIntegralDigits = 3, -- 3
+  DefaultValue = 0.0,      -- 0.0
+  SliderMinValue = -45.0,  -- -45.0
+  SliderMaxValue = 45.0,   -- 45.0
+  SliderStepSize = 10.0,   -- 10.0
+  MaxIntegralDigits = 3,   -- 3
   MinFractionalDigits = 1, -- 1
-  MaxFractionalDigits = 1 -- 1
+  MaxFractionalDigits = 1  -- 1
 }
 -- end -- Bounce Web
 
@@ -236,7 +242,7 @@ DisablePetCollision = false -- valid values: true, false
 --[[
   * How to enable it?
       Set IsDropModEnabled to true: IsDropModEnabled = true
-      
+
   * How to find creature or resource name?
       Set the option "Debug.drop = true".
       Open UE4SS.log.
@@ -276,23 +282,23 @@ Debug.drop = false
 
 -- Enable/disable DropMod (KEYBINDINGS)
 -- This file must have the line "IsDropModEnabled = true" otherwise the keyboard shortcuts will not be active.
-ToggleDropModKey = Key.L -- https://docs.ue4ss.com/lua-api/table-definitions/key.html
-ToggleDropModModifierKeys = {ModifierKey.CONTROL} -- https://docs.ue4ss.com/lua-api/table-definitions/modifierkey.html
+ToggleDropModKey = Key.L                            -- https://docs.ue4ss.com/lua-api/table-definitions/key.html
+ToggleDropModModifierKeys = { ModifierKey.CONTROL } -- https://docs.ue4ss.com/lua-api/table-definitions/modifierkey.html
 
 -- Global values, applies to all creatures/resources.
-GlobalDropAmountMultiplier = 2         -- no default
+GlobalDropAmountMultiplier = 2 -- no default
 --GlobalDropChanceMin = 0.5              -- default: varies (valid values 0 (0%) - 1 (100%))
 
 --[[
   Options DropAmountMultiplier and DropChanceMin applies to specific creatures/resources or specific items.
-  
+
   examples for DropAmountMultiplier:
-  
+
     Aphid = 10 -- the amount of drop for the creature Aphid is increased by 10
     Aphid = 0  -- Aphid will not drop anything
     Aphid = 1  -- default game value
     Aphid = { AphidMeat = 0 } -- Aphid will not drop AphidMeat item
-    
+
     -- WeevilNose drop is increased by 10,
     -- Weevil will not drop WeevilMeat
     -- and MushroomChunk drop amount is the default game value.
@@ -301,10 +307,10 @@ GlobalDropAmountMultiplier = 2         -- no default
 DropAmountMultiplier = {
   -- Aphid will not drop AphidMeat
   Aphid = { AphidMeat = 0 },
-  
+
   -- Weevil will not drop WeevilMeat
   Weevil = { WeevilMeat = 0 },
-  
+
   -- GrassBlade and Log drop amount is the default game value
   GrassBlade = 1,
   Log = 1,
@@ -317,7 +323,7 @@ DropChanceMin = {
   Weevil = -1,
   Grub = -1,
   Gnat = -1,
-  
+
   -- DropChanceMin for all items of the Ant creature is 0.9 (90 %).
   Ant = 0.9,
 
@@ -325,26 +331,126 @@ DropChanceMin = {
   --   1 (100 %) for the Web item
   --   0.1 (10 %) for the SpiderChunk item.
   Spider_Small = { Web = 1, SpiderChunk = 0.1 },
-  
+
   -- DropChanceMin for all items of the Mushroom_Toadstool is 0.5 (50 %).
   Mushroom_Toadstool = 0.5,
-  
+
   -- DropChanceMin for AccessoryArrowTrigger (Fancy Fletching trinket) is 1 (100 %)
   Feather = { AccessoryArrowTrigger = 1 },
 }
 --
 -- DropMod [END]
 
+--[[
+NEW GAME+ SETTINGS
+
+https://grounded.fandom.com/wiki/New_Game+
+https://grounded.fandom.com/wiki/Infused_Creatures
+
+All options below are DISABLED by default (the game will use its original values).
+To ACTIVATE an option, simply remove the two dashes (--) at the start of the line.
+Example:
+Change '-- EnemyHealthMultiplier = 1.6,' to 'EnemyHealthMultiplier = 1.6,'
+
+- InfusionChance: Represents the probability (0.0 to 1.0) that a standard creature will spawn as an "Infused" variant.
+]]
+NG = {
+  EnemyHealthMultiplier = 0, -- 1.6
+  EnemyDamageMultiplier = 0, -- 1.2
+  -- EnemyDamageIncrement = 0.05,                -- 0.05
+  -- DefensePointSpawnCountMultiplier = 0.1,     -- 0.1
+  -- MaxDefensePointSpawnCountMultiplier = 1.0,  -- 1.0
+  -- BurgleQuestScienceRewardMultiplier = 2.0,   -- 2.0
+  -- ScienceCollectableRewardMultiplier = 2.0,   -- 2.0
+  InfusionChance = 1, -- 0.1
+  -- InfusionScienceReward = 3000.0,             -- 3000.0
+  -- InfusionScienceMultiplier = 1.1,            -- 1.1
+  -- InfusedBossScienceReward = 12000.0,         -- 12000.0
+  -- InfusedBossScienceMultiplier = 1.3,         -- 1.3
+  -- InfusedInfectedBroodMotherReward = 40000.0, -- 40000.0
+  -- InfusedInfectedBroodMotherMultiplier = 1.3, -- 1.3
+
+  --[[
+  Loots from Infused Creatures. https://grounded.fandom.com/wiki/Infused_Creatures
+
+  IMPORTANT:
+  - Do not modify the numbers inside the brackets [ ]. Example: [1], [2], etc.
+  These represent the internal Lua index for each loot entry.
+  To customize an entry, only uncomment and modify the values INSIDE the braces { }.
+  - Do NOT uncomment the names (e.g., -- AccessoryRandomTrinketTier1).
+  They are for INFORMATION ONLY so you know which item you are editing.
+  ]]
+  InfusionLoot = {
+    -- AccessoryRandomTrinketTier1
+    [1] = {
+      -- Count = 1.0,                 -- 1.0
+      -- DropChance = 0.25,           -- 0.25
+      -- DropChanceMultiplier = 1.0,  -- 1.0
+      -- RequiredNewGamePlusTier = 1, -- 1
+    },
+    -- AccessoryRandomTrinketTier2
+    [2] = {
+      -- Count = 1.0,                 -- 1.0
+      -- DropChance = 0.25,           -- 0.25
+      -- DropChanceMultiplier = 1.0,  -- 1.0
+      -- RequiredNewGamePlusTier = 2, -- 2
+    },
+    -- AccessoryRandomTrinketTier3
+    [3] = {
+      -- Count = 1.0,                 -- 1.0
+      -- DropChance = 0.25,           -- 0.25
+      -- DropChanceMultiplier = 1.0,  -- 1.0
+      -- RequiredNewGamePlusTier = 3, -- 3
+    },
+    -- UpgradeCrystalCreature
+    [4] = {
+      -- Count = 1.0,                 -- 1.0
+      -- DropChance = 0.7,            -- 0.7
+      -- DropChanceMultiplier = 1.0,  -- 1.0
+      -- RequiredNewGamePlusTier = 1, -- 1
+    },
+    -- UpgradeCrystalCreature
+    [5] = {
+      -- Count = 2.0,                 -- 2.0
+      -- DropChance = 0.5,            -- 0.5
+      -- DropChanceMultiplier = 1.0,  -- 1.0
+      -- RequiredNewGamePlusTier = 2, -- 2
+    },
+    -- UpgradeCrystalCreature
+    [6] = {
+      -- Count = 3.0,                 -- 3.0
+      -- DropChance = 0.75,           -- 0.75
+      -- DropChanceMultiplier = 1.0,  -- 1.0
+      -- RequiredNewGamePlusTier = 3, -- 3
+    },
+    -- UpgradeCrystalCreature
+    [7] = {
+      -- Count = 2.0,                 -- 2.0
+      -- DropChance = 1.0,            -- 1.0
+      -- DropChanceMultiplier = 1.0,  -- 1.0
+      -- RequiredNewGamePlusTier = 4, -- 4
+    },
+    -- UpgradeCrystalCreature
+    [8] = {
+      -- Count = 1.0,                 -- 1.0
+      -- DropChance = 0.3,            -- 0.3
+      -- DropChanceMultiplier = 1.0,  -- 1.0
+      -- RequiredNewGamePlusTier = 4, -- 4
+    },
+  },
+}
+-- NEW GAME+ SETTINGS [END]
+
 --------------------------------------------------------------------------------
 -- Options from "Configurable QoL mod" https://www.nexusmods.com/grounded/mods/82
 
-HaulingCapacity = 20             -- default: 5
-AttackDurability = 0.1           -- default: 1
-BlockDurability = 0.1            -- default: 1
-ThrowDurability = 1              -- default: 1
-ArmorHitDurability = 1           -- default: 1
+HaulingCapacity = 20    -- default: 5
+AttackDurability = 0.1  -- default: 1
+BlockDurability = 0.1   -- default: 1
+ThrowDurability = 1     -- default: 1
+ArmorHitDurability = 1  -- default: 1
 --ItemUseCooldown = 1              -- default: 1
-MaxActiveMutations = 15          -- default: 2
+MaxActiveMutations = 15 -- default: 2
 
 -- Game Mode Settings | There are other settings in "Menu > Game Settings" in the game.
 --
@@ -368,8 +474,8 @@ MaxActiveMutations = 15          -- default: 2
 -- ShowGameSettingsValuesInlogs = true
 --HungerMultiplier = 1
 --ThirstMultiplier = 1
---PlayerDamageMultiplier = 1
---EnemyDamageMultiplier = 0.9
+PlayerDamageMultiplier = 1000
+EnemyDamageMultiplier = 0
 --BuildingHealthMultiplier = 1
 --HeatMultiplier = 1
 --ItemSpoilageMultiplier = 1
@@ -385,25 +491,25 @@ MaxActiveMutations = 15          -- default: 2
 --GameToRealTimeRatio = 30         -- default: 30
 --PerfectBlockWindow = 0.25        -- default: 0.25 seconds
 --DewCollectorAmountPerHour = 15   -- default: 5
-PlankStorageCapacity = 40        -- default: 24
-LogStorageCapacity = 40          -- default: 21
-LargePlankStorageCapacity = 200  -- default: 60 (Large Plank Pallet)
-LargeLogStorageCapacity = 200    -- default: 60 (Large Stem Pallet)
-DeconstructPercentage = 1        -- default: 0.5 (valid values 0 (0%) - 1 (100%))
-SmallStorageCapacity = 40        -- default: 20
-BigStorageCapacity = 80          -- default: 40
-LargeStorageCapacity = 80        -- default: 60 (Large Storage Chest)
-FridgeStorageCapacity = 40       -- default: 20
+PlankStorageCapacity = 40       -- default: 24
+LogStorageCapacity = 40         -- default: 21
+LargePlankStorageCapacity = 200 -- default: 60 (Large Plank Pallet)
+LargeLogStorageCapacity = 200   -- default: 60 (Large Stem Pallet)
+DeconstructPercentage = 1       -- default: 0.5 (valid values 0 (0%) - 1 (100%))
+SmallStorageCapacity = 40       -- default: 20
+BigStorageCapacity = 80         -- default: 40
+LargeStorageCapacity = 80       -- default: 60 (Large Storage Chest)
+FridgeStorageCapacity = 40      -- default: 20
 --ProductionSpeedMultiplier = 5    -- default: varies (cannot be 0)
 --ProductionItems = 5              -- default: varies (valid values 1-5)
-PlayerSprintSpeedMultiplier = 2  -- default: 1
-PlayerSwimSpeedMultiplier = 2    -- default: 1
+PlayerSprintSpeedMultiplier = 2            -- default: 1
+PlayerSwimSpeedMultiplier = 2              -- default: 1
 --DisableFOG = false               -- default: false
-DayLengthMultiplier = 1          -- default: 1
-NightLengthMultiplier = 0.5       -- default: 1
-AOEPickupRadius = 1000                      -- no default
-AOEPickupKey = Key.NUM_FOUR                 -- all variants here: https://github.com/UE4SS/UE4SS/wiki/Table-Key
-AOEPickupModifierKey = ModifierKey.ALT      -- all variants here: https://github.com/UE4SS/UE4SS/wiki/Table-ModifierKey
-AOEPickupModeKey = Key.NUM_SIX              -- all variants here: https://github.com/UE4SS/UE4SS/wiki/Table-Key
-AOEPickupModeModifierKey = ModifierKey.ALT  -- all variants here: https://github.com/UE4SS/UE4SS/wiki/Table-ModifierKey
-AOEPickupMode = 1                           -- 1 - All, 2 - Items, 3 - Logs&Planks. Default - 1 (All)
+DayLengthMultiplier = 1                    -- default: 1
+NightLengthMultiplier = 0.5                -- default: 1
+AOEPickupRadius = 1000                     -- no default
+AOEPickupKey = Key.NUM_FOUR                -- all variants here: https://github.com/UE4SS/UE4SS/wiki/Table-Key
+AOEPickupModifierKey = ModifierKey.ALT     -- all variants here: https://github.com/UE4SS/UE4SS/wiki/Table-ModifierKey
+AOEPickupModeKey = Key.NUM_SIX             -- all variants here: https://github.com/UE4SS/UE4SS/wiki/Table-Key
+AOEPickupModeModifierKey = ModifierKey.ALT -- all variants here: https://github.com/UE4SS/UE4SS/wiki/Table-ModifierKey
+AOEPickupMode = 1                          -- 1 - All, 2 - Items, 3 - Logs&Planks. Default - 1 (All)

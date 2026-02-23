@@ -8,8 +8,10 @@
 ModName = "oraxQoLMod"
 print(ModName .. " init\n")
 
-require("constants")
-require("utils")
+local UEHelpers = require("UEHelpers")
+
+require("ue4ss.Mods.oraxQoLMod.Scripts.constants")
+require("ue4ss.Mods.oraxQoLMod.Scripts.utils")
 
 local CharacterClass = StaticFindObject("/Script/Maine.SurvivalPlayerCharacter")
 if not CharacterClass:IsValid() or CharacterClass:type() ~= "UClass" then
@@ -18,19 +20,19 @@ end ---@cast CharacterClass UClass
 
 -- Test if OptionsFile == nil, because we could define OptionsFile in another script (ex: tests scripts).
 if OptionsFile == nil then
-  OptionsFile = string.format("Mods/%s/options.txt", ModName)
+  OptionsFile = string.format("Mods/%s/options.lua", ModName)
 
   if not isFileExists(OptionsFile) then
     local currDir = getCurrentDirectory()
     printf(ModName .. " Current directory: %s\n", currDir)
 
     if currDir then
-      OptionsFile = string.format(currDir .. "/../options.txt", ModName)
+      OptionsFile = string.format(currDir .. "/../options.lua", ModName)
       if not isFileExists(OptionsFile) then
-        err("Unable to find the options.txt file in the parent directory.")
+        err("Unable to find the options.lua file in the parent directory.")
       end
     else
-      err("Unable to find the options.txt file. Unable to determine current directory.")
+      err("Unable to find the options.lua file. Unable to determine current directory.")
     end
   end
 end
@@ -41,7 +43,7 @@ IsFirstMainMenu = true
 Debug = {}
 
 -- alternative values for some variables
--- These values can be set in "options.txt".
+-- These values can be set in "options.lua".
 Alt = {}
 
 -- Bounce Web (trampoline)
@@ -223,7 +225,7 @@ end
 
 local function ToggleInteractTimerMod()
   if IsInteractTimerModEnabled then
-    -- restore default game values if alternative values is not set in options.txt
+    -- restore default game values if alternative values is not set in options.lua
     LocalPlayerCharacter.InteractTimerMax = Alt.InteractTimerMax
     LocalPlayerCharacter.DropInteractTimerMax = Alt.DropInteractTimerMax
     LocalPlayerCharacter.CancelInteractTimerMax = Alt.CancelInteractTimerMax
@@ -262,7 +264,7 @@ local function ToggleZiplineMod()
   local moveComp = LocalPlayerCharacter.CharMovementComponent
 
   if IsZiplineModEnabled then
-    -- restore default game values if alternative values is not set in options.txt
+    -- restore default game values if alternative values is not set in options.lua
     ShowMessage("ZiplineMod: restore default or alternative values", "icon_Zipline")
     moveComp.ZiplineIgnoreCollisionDistance = Alt.ZiplineIgnoreCollisionDistance
     moveComp.ZiplineMaxSpeedMultiplier = Alt.ZiplineMaxSpeedMultiplier
@@ -333,7 +335,7 @@ local function UpdatePlayer(player)
 
   local moveComp = player.CharMovementComponent
 
-  -- get default game values if alternative values are not set in options.txt
+  -- get default game values if alternative values are not set in options.lua
   --
   -- "Zipline"
   if Alt.ZiplineIgnoreCollisionDistance == nil then
@@ -571,6 +573,35 @@ local function UpdateModeSettings(gameModeManager)
       modeSettings.bWavesEnabled = WavesEnabled
     end
   end
+end
+
+---@param newGamePlusSettings UNewGamePlusSettings
+local function UpdateNewGamePlusSettings(newGamePlusSettings)
+  if not newGamePlusSettings:IsValid() then
+    err("NewGamePlusSettings instance is not valid.")
+    return
+  end
+
+  if not NG then return end
+
+  -- Set settings.
+  for key, value in pairs(NG) do
+    if type(value) == "number" or type(value) == "string" or type(value) == "boolean" then
+      newGamePlusSettings[key] = value
+    end
+  end
+
+  -- Set InfusionLoot settings.
+  local settings = NG.InfusionLoot
+  newGamePlusSettings.InfusionLoot:ForEach(function(index, remoteUnrealParam)
+    local el = remoteUnrealParam:get() ---@type FLootData
+
+    if settings[index] then
+      for key, value in pairs(settings[index]) do
+        el[key] = value
+      end
+    end
+  end)
 end
 
 local function UpdateGlobalBuildingData(globalBuildingData)
@@ -856,6 +887,8 @@ local function OnMainMenu()
     local globalBuildingData = survivalGameplayStatics:GetGlobalBuildingData()
     UpdateGlobalBuildingData(globalBuildingData)
 
+
+
     if IsFirstMainMenu == true then
       OnFirstMainMenu()
     end
@@ -886,6 +919,8 @@ local function Init()
     return
   end
 
+  ---@cast survivalGameplayStatics USurvivalGameplayStatics
+
   local player = survivalGameplayStatics:GetLocalSurvivalPlayerCharacter(engine.GameViewport)
   if LocalPlayerCharacter ~= nil and (not player:IsValid() or LocalPlayerCharacter:GetAddress() == player:GetAddress()) then
     return
@@ -895,10 +930,12 @@ local function Init()
     local globalItemData = survivalGameplayStatics:GetGlobalItemData()
     local gameState = survivalGameplayStatics:GetSurvivalGameState(engine.GameViewport)
     local gameModeManager = survivalGameplayStatics:GetSurvivalGameModeManager(engine.GameViewport)
+    local newGamePlusSettings = survivalGameplayStatics:GetNewGamePlusSettings(UEHelpers.GetWorldContextObject())
 
     UpdateGlobalItemData(globalItemData)
     UpdateGameState(gameState)
     UpdateModeSettings(gameModeManager)
+    UpdateNewGamePlusSettings(newGamePlusSettings)
 
     local players = FindAllOf("SurvivalPlayerCharacter") ---@type ABP_SurvivalPlayerCharacter_C[]?
     if players then
