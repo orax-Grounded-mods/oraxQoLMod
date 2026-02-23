@@ -82,7 +82,7 @@ TypeRestrictedStorageRadius = 20000 -- default: 4000.0 | pallet storage
 -- Always allowed to open the SCA.B menu. For example, Handy Gnat can open the map.
 IsOpenQuickMenuAllowed = false
 
--- Handy Gnat
+-- Handy Gnat https://mmo-wiki.com/grounded/handy-gnat-builder-guide/
 HandyGnatMaxFlySpeed = 4800 -- default: 1200.0
 HandyGnatMaxAcceleration = 8192 -- default: 2048.0
 HandyGnatBrakingFrictionFactor = 40 -- default: 2.0
@@ -124,7 +124,7 @@ HandyGnatInteractionFilter = {
 }
 -- end -- Handy Gnat
 
--- Bird (Crow)
+-- Bird (Crow) https://grounded.fandom.com/wiki/Crow
 --BirdLandedTimeLowerBound = 120        -- default: 120.0   | Landed time (min)
 --BirdLandedTimeUpperBound = 300        -- default: 300.0   | Landed time (max)
 --BirdTimeBetweenSpawnsLowerBound = 400 -- default: 400.0   | Time between spawns (min)
