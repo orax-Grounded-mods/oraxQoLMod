@@ -29,6 +29,7 @@ if OptionsFile == nil then
 end
 
 IsFirstInit = true
+IsFirstMainMenu = true
 
 Debug = {}
 
@@ -42,6 +43,8 @@ BounceWebMod.BounceIntensity = {}
 BounceWebMod.Angle = {}
 
 StatusEffectDuration = {}
+
+StopStealingFood = {}
 
 IsInteractTimerModEnabled = false
 IsZiplineModEnabled = false
@@ -762,6 +765,23 @@ local function OnFirstInit()
   end
 end
 
+local function OnFirstMainMenu()
+  ExecuteWithDelay(2000, function()
+    print(ModName .. " OnFirstMainMenu()\n")
+
+    -- Stop stealing food
+    NotifyOnNewObject("/Game/Blueprints/Items/BaseBlueprints/BP_WorldItem.BP_WorldItem_C", function(self)
+      ExecuteWithDelay(StopStealingFood.Delay, function()
+        if self:IsValid() and self.bProcessingItem == true and self.Attraction:IsValid() and
+            self.Attraction.AdvertisedActions:IsValid() then
+          self.Attraction.AdvertisedActions:Empty()
+        end
+      end)
+    end)
+
+  end)
+end
+
 local function OnMainMenu()
   ExecuteWithDelay(2000, function()
     print(ModName .. " OnMainMenu()\n")
@@ -1261,6 +1281,12 @@ end
 
 NotifyOnNewObject("/Script/Maine.MainMenuWidget", function(object)
   OnMainMenu()
+
+  if IsFirstInit == true then
+    OnFirstMainMenu()
+  end
+
+  IsFirstInit = false
 end)
 
 RegisterHook("/Script/Engine.PlayerController:ClientRestart", Init)

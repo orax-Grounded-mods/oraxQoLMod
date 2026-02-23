@@ -218,6 +218,17 @@ BounceWebMod.Angle = {
 }
 -- end -- Bounce Web
 
+-- Stop stealing food
+-- Prevents creatures to steal and eat food from Jerky Racks and Roasting Spits.
+
+StopStealingFood.Enable = false -- enable or disable StopStealingFood | valid values: true, false
+
+-- delay in milliseconds before applying the mod
+-- When the food object is created, we need to wait for it to be fully initialized.
+-- 100 ms should be enough, even on a slow potato computer.
+StopStealingFood.Delay = 100
+-- end -- Stop stealing food
+
 -- DropMod (loots from creatures/resources) [BEGIN]
 --
 --[[
