@@ -8,8 +8,8 @@
 ModName = "oraxQoLMod"
 print(ModName .. " init\n")
 
-require("ue4ss.Mods.oraxQoLMod.Scripts.constants")
-require("ue4ss.Mods.oraxQoLMod.Scripts.utils")
+require("constants")
+require("utils")
 
 local CharacterClass = StaticFindObject("/Script/Maine.SurvivalPlayerCharacter")
 if not CharacterClass:IsValid() or CharacterClass:type() ~= "UClass" then
