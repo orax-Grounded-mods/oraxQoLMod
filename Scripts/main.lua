@@ -8,8 +8,8 @@
 ModName = "oraxQoLMod"
 print(ModName .. " init\n")
 
-require("constants")
-require("utils")
+require("ue4ss.Mods.oraxQoLMod.Scripts.constants")
+require("ue4ss.Mods.oraxQoLMod.Scripts.utils")
 
 local CharacterClass = StaticFindObject("/Script/Maine.SurvivalPlayerCharacter")
 if not CharacterClass:IsValid() or CharacterClass:type() ~= "UClass" then
@@ -786,15 +786,17 @@ local function OnFirstMainMenu()
   print(ModName .. " OnFirstMainMenu()\n")
 
   -- Stop stealing food
-  ---@param self ABP_WorldItem_C
-  ---@diagnostic disable-next-line: redundant-parameter
-  NotifyOnNewObject("/Game/Blueprints/Items/BaseBlueprints/BP_WorldItem.BP_WorldItem_C", function(self)
-    ExecuteWithDelay(StopStealingFood.Delay, function()
-      if self:IsValid() and self.bProcessingItem == true and self.Attraction:IsValid() then
-        self.Attraction.AdvertisedActions:Empty()
-      end
+  if StopStealingFood.Enable == true and type(StopStealingFood.Delay) == "number" then
+    ---@param self ABP_WorldItem_C
+    ---@diagnostic disable-next-line: redundant-parameter
+    NotifyOnNewObject("/Game/Blueprints/Items/BaseBlueprints/BP_WorldItem.BP_WorldItem_C", function(self)
+      ExecuteWithDelay(StopStealingFood.Delay, function()
+        if self:IsValid() and self.bProcessingItem == true and self.Attraction:IsValid() then
+          self.Attraction.AdvertisedActions:Empty()
+        end
+      end)
     end)
-  end)
+  end
 end
 
 local function OnMainMenu()
