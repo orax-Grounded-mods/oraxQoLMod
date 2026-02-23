@@ -184,6 +184,11 @@ function CheckForUE4SS()
   end
 end
 
+local function round(num, numDecimalPlaces)
+  local mult = 10 ^ (numDecimalPlaces or 2)
+  return math.floor(num * mult + 0.5) / mult
+end
+
 ---@param player ABP_SurvivalPlayerCharacter_C
 ---@param creature ASurvivalCreature
 local function ignoreCreature(player, creature)
@@ -506,6 +511,22 @@ local function UpdateModeSettings(gameModeManager)
 
   local modeSettings = gameModeManager:GetGameModeSettings()
   if modeSettings:IsValid() then
+    if ShowGameSettingsValuesInlogs == true then
+      print("Game mode settings: " .. modeSettings:GetFullName() .. "\n" ..
+        "GameDifficulty = " .. modeSettings.GameDifficulty .. "\n" ..
+        "HungerMultiplier = " .. round(modeSettings.HungerMultiplier) .. "\n" ..
+        "ThirstMultiplier = " .. round(modeSettings.ThirstMultiplier) .. "\n" ..
+        "PlayerDamageMultiplier = " .. round(modeSettings.PlayerDamageMultiplier) .. "\n" ..
+        "EnemyDamageMultiplier = " .. round(modeSettings.EnemyDamageMultiplier) .. "\n" ..
+        "BuildingHealthMultiplier = " .. round(modeSettings.BuildingHealthMultiplier) .. "\n" ..
+        "HeatMultiplier = " .. round(modeSettings.HeatMultiplier) .. "\n" ..
+        "ItemSpoilageMultiplier = " .. round(modeSettings.ItemSpoilageMultiplier) .. "\n" ..
+        "ItemDurabilityMultiplier = " .. round(modeSettings.ItemDurabilityMultiplier) .. "\n" ..
+        "ItemDurabilityPenaltyOnDeathPercentage = " ..
+        round(modeSettings.ItemDurabilityPenaltyOnDeathPercentage) .. "\n" ..
+        "SizzleMultiplier = " .. round(modeSettings.SizzleMultiplier))
+    end
+
     if HungerMultiplier ~= nil then
       modeSettings.HungerMultiplier = HungerMultiplier
     end

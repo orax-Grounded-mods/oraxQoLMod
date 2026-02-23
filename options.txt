@@ -348,16 +348,33 @@ MaxActiveMutations = 15          -- default: 2
 
 -- Game Mode Settings | There are other settings in "Menu > Game Settings" in the game.
 --
---HungerMultiplier = 1                       -- default: 1.0
---ThirstMultiplier = 1                       -- default: 1.0
---PlayerDamageMultiplier = 1                 -- default: 1.0
---EnemyDamageMultiplier = 1                  -- default: 1.0
---BuildingHealthMultiplier = 1               -- default: 1.0
---HeatMultiplier = 1                         -- default: 1.0
---ItemSpoilageMultiplier = 1                 -- default: 1.0
---ItemDurabilityMultiplier = 1               -- default: 1.0
---ItemDurabilityPenaltyOnDeathPercentage = 1 -- default: 1.0
---SizzleMultiplier = 1                       -- default: 0.1
+-- Default game values:
+--   +----------------------------------------+------+--------+------+
+--   | Settings                               | EASY | NORMAL | HARD |
+--   +----------------------------------------+------+--------+------+
+--   | HungerMultiplier                       | 0.5  | 1.0    | 1.5  |
+--   | ThirstMultiplier                       | 0.5  | 1.0    | 1.5  |
+--   | PlayerDamageMultiplier                 | 1.25 | 1.0    | 0.8  |
+--   | EnemyDamageMultiplier                  | 0.5  | 0.9    | 1.5  |
+--   | BuildingHealthMultiplier               | 2.0  | 1.0    | 1.0  |
+--   | HeatMultiplier                         | 0.5  | 1.0    | 2.0  |
+--   | ItemSpoilageMultiplier                 | 2.0  | 1.0    | 0.5  |
+--   | ItemDurabilityMultiplier               | 2.0  | 1.0    | 1.0  |
+--   | ItemDurabilityPenaltyOnDeathPercentage | 0.0  | 0.1    | 0.3  |
+--   | SizzleMultiplier                       | 1.0  | 1.0    | 1.0  |
+--   +----------------------------------------+------+--------+------+
+--
+-- ShowGameSettingsValuesInlogs = true
+--HungerMultiplier = 1
+--ThirstMultiplier = 1
+--PlayerDamageMultiplier = 1
+--EnemyDamageMultiplier = 0.9
+--BuildingHealthMultiplier = 1
+--HeatMultiplier = 1
+--ItemSpoilageMultiplier = 1
+--ItemDurabilityMultiplier = 1
+--ItemDurabilityPenaltyOnDeathPercentage = 0.1
+--SizzleMultiplier = 1
 
 -- Faction Reactivity. When enabled, bugs in the yard will become annoyed with you over time
 -- and take the fight back to your base.
