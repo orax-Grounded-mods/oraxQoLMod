@@ -545,6 +545,10 @@ local function UpdateModeSettings(gameModeManager)
     if SizzleMultiplier ~= nil then
       modeSettings.SizzleMultiplier = SizzleMultiplier -- 0.1
     end
+
+    if WavesEnabled ~= nil then -- Faction Reactivity
+      modeSettings.bWavesEnabled = WavesEnabled
+    end
   end
 end
 

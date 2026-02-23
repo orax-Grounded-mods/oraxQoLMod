@@ -359,6 +359,11 @@ MaxActiveMutations = 15          -- default: 2
 --ItemDurabilityPenaltyOnDeathPercentage = 1 -- default: 1.0
 --SizzleMultiplier = 1                       -- default: 0.1
 
+-- Faction Reactivity. When enabled, bugs in the yard will become annoyed with you over time
+-- and take the fight back to your base.
+--WavesEnabled = false                       -- valid values: true, false
+
+
 --GameToRealTimeRatio = 30         -- default: 30
 --PerfectBlockWindow = 0.25        -- default: 0.25 seconds
 --DewCollectorAmountPerHour = 15   -- default: 5
