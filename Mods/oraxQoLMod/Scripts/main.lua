@@ -766,19 +766,16 @@ local function OnFirstInit()
 end
 
 local function OnFirstMainMenu()
-  ExecuteWithDelay(2000, function()
-    print(ModName .. " OnFirstMainMenu()\n")
+  print(ModName .. " OnFirstMainMenu()\n")
 
-    -- Stop stealing food
-    NotifyOnNewObject("/Game/Blueprints/Items/BaseBlueprints/BP_WorldItem.BP_WorldItem_C", function(self)
-      ExecuteWithDelay(StopStealingFood.Delay, function()
-        if self:IsValid() and self.bProcessingItem == true and self.Attraction:IsValid() and
-            self.Attraction.AdvertisedActions:IsValid() then
-          self.Attraction.AdvertisedActions:Empty()
-        end
-      end)
+  -- Stop stealing food
+  NotifyOnNewObject("/Game/Blueprints/Items/BaseBlueprints/BP_WorldItem.BP_WorldItem_C", function(self)
+    ExecuteWithDelay(StopStealingFood.Delay, function()
+      if self:IsValid() and self.bProcessingItem == true and self.Attraction:IsValid() and
+          self.Attraction.AdvertisedActions:IsValid() then
+        self.Attraction.AdvertisedActions:Empty()
+      end
     end)
-
   end)
 end
 
