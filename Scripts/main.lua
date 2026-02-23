@@ -1057,6 +1057,13 @@ if MaxActiveMutations ~= nil then
       createdObject.PerkComponent.MaxEquippedPerks = MaxActiveMutations
     end
   end)
+
+  local engine = cache.engine
+  local survivalGameplayStatics = cache.survivalGameplayStatics
+  if survivalGameplayStatics and survivalGameplayStatics:IsValid() then
+    local state = survivalGameplayStatics:GetLocalSurvivalPlayerState(engine.GameViewport)
+    state.PerkComponent.MaxEquippedPerks = MaxActiveMutations
+  end
 end
 
 if IsDropModEnabled then
