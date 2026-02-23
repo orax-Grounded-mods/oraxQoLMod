@@ -171,11 +171,11 @@ StackSize.Food = 9999 -- default: 5 (consumable)
 StackSize.Resource = 9999 -- default: 10 (resource)
 StackSize.LargeResource = 9999 -- default: 5
 StackSize.UpgradeStones = 9999 -- default: 99
+MaxItemStackTier = 9999 -- default: 5
+MaxDropStackSize = 9999 -- default: 35
 
 -- Stack bonus
 --ItemStackBonusPerTier = 5 -- default: 5
---MaxItemStackTier = 5 -- default: 5
---MaxDropStackSize = 35 -- default: 35
 
 -- Raw Science
 --ScienceAmountMultiplier = 5 -- multiplier for science found
