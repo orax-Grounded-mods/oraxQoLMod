@@ -1452,9 +1452,7 @@ if StorageRadius ~= nil or TypeRestrictedStorageRadius ~= nil then
 end
 
 ---@diagnostic disable-next-line: redundant-parameter
-NotifyOnNewObject("/Script/Maine.MainMenuWidget", function(object)
-  OnMainMenu()
-end)
+RegisterHook("/Script/Maine.MainMenuWidget:PushMainMenuState", OnMainMenu)
 
 RegisterHook("/Script/Engine.PlayerController:ClientRestart", Init)
 
